@@ -18,3 +18,5 @@
 ## 长沙老街影像考证
 
 [1985 年西园北里 18 号附近的复原档案](video/002-xiyuan-beili/)整理了住户记忆、央视片源、逐段核查结果和历史地图线索。
+
+[下载《西园北里 · 记忆里的回家路》](video/002-xiyuan-beili/release/xiyuan.mp4?raw=true) · [八轮复原与复剪工程](video/002-xiyuan-beili/PROCESS.md)

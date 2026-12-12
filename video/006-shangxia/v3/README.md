@@ -2,7 +2,13 @@
 
 [下载 Blender 工程](lake.blend?raw=true) · [制作记录](PROCESS.md) · [试拍档案](tests/) · [素材来源](assets/) · [上一版](../v2/)
 
-![第三版试拍](tests/04-wind/0001.png)
+[![从水面望向上下天光](release/cover.jpg)](release/plate.png)
+
+[3840 × 1632 原图](release/plate.png) · [动画关键帧](release/keyframes.jpg) · [三版同机位长图](release/three.jpg) · [局部细节](release/details.jpg) · [下载交互对照页](release/compare.html?raw=true)
+
+对照页可在浏览器离线打开。选两版，移动分界线，点“屋瓦”“柳岸”“桥亭”和“倒影”查看细节。三张图均以 27 毫米焦距和 16∶9 画幅拍摄，正片采用宽画幅和变焦。
+
+[原创配乐与环境声](release/score.flac?raw=true) · [单独听水声、风声和鸟鸣](release/ambience.flac?raw=true)
 
 以 1744 年《圆明园四十景图咏》第八景为依据的三维推想。主楼、回廊、屋瓦、近岸树木和水面均在 Blender 中搭建。按 [第二版相机](../v2/release/camera.csv) 设置 240 帧、每秒 24 帧，使用 Cycles CPU 与 OpenImageDenoise。
 

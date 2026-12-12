@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>圆明园 · 上下天光 | 三版同机位对照</title>
+<style>
+:root{--paper:#f5f2e9;--ink:#173e36;--red:#9f412a;--line:#c9cabc;--gray:#53655c;--head:"Songti SC","Noto Serif CJK SC",STSong,serif}
+*{box-sizing:border-box}body{margin:0 auto;max-width:1400px;padding:clamp(16px,3vw,42px);background:var(--paper);color:var(--ink);font:16px/1.6 "PingFang SC","Microsoft Yahei",system-ui,sans-serif}
+header,nav,.cap,.intro,.modes,.regions,.tabs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,nav,.cap{justify-content:space-between}
+.intro{gap:18px}.seal{font-family:var(--head);display:grid;place-items:center;color:white;line-height:1.32;text-align:center;border-radius:3px;background:var(--red);width:46px;height:49px;outline:1px solid var(--red);outline-offset:3px;flex:none}
+h1,h2{margin:0;font-family:var(--head);line-height:1.33}h1{font-weight:600;font-size:clamp(23px,3.1vw,41px);letter-spacing:.055em}h2{font-size:23px}
+p{margin:0;color:var(--gray)}.intro p{font-size:13px;letter-spacing:.06em}.series{font:600 14px var(--head);letter-spacing:.12em;color:var(--red)}
+nav{border-top:1px solid var(--line);margin-top:24px;padding:18px 0;gap:12px}button{font:inherit;font-size:14px;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:4px;padding:9px 15px;cursor:pointer;white-space:nowrap}button:hover{border-color:var(--ink)}
+button[aria-pressed=true]{background:var(--ink);color:#fcfaf1;border-color:var(--ink)}button:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.regions button{border:0;border-bottom:2px solid transparent;padding:6px 6px;border-radius:0}.regions button[aria-pressed=true]{background:transparent;color:var(--red);border-color:var(--red);font-weight:650}
+figure{--cut:50%;--origin:50% 50%;--zoom:1;margin:0;position:relative;aspect-ratio:16/9;isolation:isolate;overflow:hidden;background:#dedacf;border-radius:4px}
+.layer,.pane{inset:0;position:absolute}.pane{overflow:hidden}.pane img{display:block;position:absolute;width:100%;height:100%;inset:0;transform-origin:var(--origin);transform:scale(var(--zoom))}
+#front{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#rail{position:absolute;top:0;bottom:0;left:var(--cut);width:2px;background:#fff;transform:translateX(-1px);box-shadow:0 0 3px #1f3728}
+#rail::after{content:'‹   ›';white-space:pre;font:700 25px/1 system-ui;background:#fffff6;color:var(--ink);position:absolute;display:grid;place-items:center;left:1px;top:50%;width:46px;height:46px;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 1px 12px #112b2740}
+#drag{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+figure:focus-within{outline:3px solid var(--red);outline-offset:4px}
+.tag{position:absolute;top:14px;padding:5px 12px;color:#fffef4;background:#112e27db;border-radius:3px;font-size:14px;pointer-events:none}
+#lt{left:14px}#rt{right:14px}.cap{padding:14px 0 18px;border-bottom:1px solid var(--line)}.cap p{font-size:14px}.cap button{padding:5px 10px;font-size:13px}
+article{display:grid;grid-template-columns:minmax(165px,.8fr) 2fr;gap:24px;margin:22px 0}article p{line-height:1.85;max-width:50em}
+footer{font-size:13px;border-top:1px solid var(--line);padding-top:15px;color:var(--gray)}
+@media(max-width:780px){
+header{gap:13px}.series{display:none}.seal{font-size:13px;width:37px;height:40px}.intro{gap:13px}.intro p{font-size:12px}
+nav{margin-top:16px;padding:13px 0;gap:9px}.tabs{gap:5px;flex:1 0 100%}.tabs button{flex:1;font-size:13px;padding:9px 3px}.regions{gap:4px}.regions button{font-size:13px;padding:4px}
+.tag{top:7px;font-size:11px;padding:3px 7px}#lt{left:7px}#rt{right:7px}#rail::after{font-size:20px;width:34px;height:34px}.cap{padding:10px 0;gap:8px}.cap p{font-size:13px}.cap button{padding:6px 10px}article{grid-template-columns:1fr;gap:6px;font-size:15px;margin:14px 0}h2{font-size:19px}
+}
+</style>
+</head>
+<body>
+<header><div class="intro"><div class="seal" aria-hidden="true">后湖<br>三稿</div><div><h1>圆明园 · 上下天光</h1><p>三版同机位对照　/　27 mm　/　16∶9</p></div></div><span class="series">圆明园四十景　·　第八景</span></header>
+<nav aria-label="对照设置">
+<div class="tabs" role="group" aria-label="选择版本">
+<button data-pair="13" aria-pressed="true">一版与三版</button><button data-pair="23" aria-pressed="false">二版与三版</button><button data-pair="12" aria-pressed="false">一版与二版</button>
+</div>
+<div class="regions" role="group" aria-label="查看局部">
+<button data-region="0" aria-pressed="true">全景</button><button data-region="1" aria-pressed="false">屋瓦</button><button data-region="2" aria-pressed="false">柳岸</button><button data-region="3" aria-pressed="false">桥亭</button><button data-region="4" aria-pressed="false">倒影</button>
+</div>
+</nav>
+<figure id="view">
+<div class="pane"><img id="right" alt="右侧版本"></div>
+<div id="front" class="pane"><img id="left" alt="左侧版本"></div>
+<div id="rail" aria-hidden="true"></div>
+<span class="tag" id="lt"></span><span class="tag" id="rt"></span>
+<input id="drag" type="range" min="0" max="100" value="50" step=".1" aria-label="左图宽度百分比" aria-describedby="help">
+</figure>
+<div class="cap"><p id="help">拖动分界线，对照两版。也可用方向键微调。</p>
+<div class="modes"><button data-cut="100">只看左图</button><button data-cut="50">居中</button><button data-cut="0">只看右图</button></div>
+</div>
+<article aria-live="polite"><h2 id="focus"></h2><p id="details"></p></article>
+<footer>三维场景依据 1744 年画册推想。建筑尺寸、花木、光照与季节含艺术设定。此页为统一焦距的静帧，第二、三版正片均采用更宽画幅。图像按 CC BY-SA 3.0 共享。</footer>
+<script>
+const images=[null,'@ONE@','@TWO@','@THREE@'];
+const names=['','第一版','第二版','第三版'];
+const topics=[
+[1,'50% 50%','先看主楼和两侧的亭子','第一版先确定楼与桥的位置。第二版把树冠拆成枝叶，用设色区分明暗。第三版重建了屋面、立柱和回廊，加入自然天空照明与湖水反射。'],
+[4.4,'46% 30%','瓦当和翼角','把分界线移过正脊和飞檐。第三版里，凹瓦、筒瓦和瓦当沿曲面逐行排列，檐下另有椽尾与梁枋。画中能看出屋面轮廓，瓦片的数量与规格无法从画面量取。'],
+[3.3,'22% 37%','透过柳梢看后院','留意楼左侧的树。第三版用树干、大枝、细枝和叶片搭出垂柳，在开阔处留出后院屋面的视线。正片中，柳条末端的摆幅大于靠近枝干的位置。'],
+[3.6,'76% 58%','桥怎么穿过水亭','第二版有一截桥栏横穿小亭。第三版把桥从亭口断开，亭子两侧保留栏杆和坐凳，通道从中间穿过。立柱位置和桥长按画面估定。'],
+[3.4,'47% 75%','水里还有一座楼','在主楼下方观察反射的楼身和窗格。第三版让波纹沿两个方向移动，以观察角度决定倒影和水体底色的比例。']
+];
+const byId=id=>document.getElementById(id), range=byId('drag'),view=byId('view');
+let pair='13';
+function cut(n){
+  const v=Math.max(0,Math.min(100,Number(n)));
+  range.value=v;view.style.setProperty('--cut',v+'%');
+  byId('lt').hidden=v<13;byId('rt').hidden=v>87;byId('rail').hidden=v===0||v===100;
+  range.setAttribute('aria-valuetext',names[pair[0]]+' '+v.toFixed(1)+'%');
+}
+function choose(key,v){
+  document.querySelectorAll('[data-'+key+']').forEach(el=>el.setAttribute('aria-pressed',String(el.dataset[key]===v)));
+  if(key==='pair'){
+    pair=v;
+    ['left','right'].forEach((id,k)=>{
+      const i=Number(v[k]);byId(id).src=images[i];byId(id).alt=names[i]+'上下天光';byId(k?'rt':'lt').textContent=names[i];
+    });
+  }else{
+    const [zoom,origin,title,details]=topics[Number(v)];
+    view.style.setProperty('--zoom',zoom);view.style.setProperty('--origin',origin);
+    byId('focus').textContent=title;byId('details').textContent=details;
+  }
+  cut(50)
+}
+for(const key of ['region','pair','cut']){
+  document.querySelectorAll('[data-'+key+']').forEach(el=>el.onclick=()=>key==='cut'?cut(el.dataset[key]):choose(key,el.dataset[key]));
+}
+range.oninput=()=>cut(range.value);
+range.onkeydown=e=>{if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();cut(+range.value+(e.key==='ArrowRight'?1:-1)*(e.shiftKey?10:1))}};
+choose('pair','13');choose('region','0');
+</script>
+</body></html>

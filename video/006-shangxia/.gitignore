@@ -1,0 +1,7 @@
+frames/
+*.blend[0-9]*
+score.wav
+tests/*.blend
+tests/frames/
+top.png
+render.log

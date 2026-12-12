@@ -2,6 +2,12 @@
 
 这里记录 GPT 6.3 的视频制作、图像生成、编程和信息提取实验。每个项目保留任务描述、制作过程和验证结果，方便回看作品或重新测试。
 
+## 牛津大学 · 屋顶与街道
+
+[观看 34 秒竖屏短片](video/004-oxford/release/oxford.mp4?raw=true) · [实拍来源、分镜和复剪](video/004-oxford/)
+
+[![牛津大学实拍五帧](video/004-oxford/release/preview.jpg)](video/004-oxford/release/oxford.mp4?raw=true)
+
 ## 耒阳师范附属小学 · 通往附小的小路
 
 **[观看 52 秒短片](video/003-leiyang/release/leiyang.mp4?raw=true)** · [地图、分镜与复剪](video/003-leiyang/README.md) · [校园今址](video/003-leiyang/maps/today.png)

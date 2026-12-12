@@ -1,0 +1,5 @@
+- [Scenic Aerial View of Historic City Skyline](https://www.pexels.com/video/scenic-aerial-view-of-historic-city-skyline-36323347/) · Steven Duque · 2026-03-02
+- [Bird's Eye View of Oxford Architecture](https://www.pexels.com/video/bird-s-eye-view-of-oxford-architecture-36323345/) · Steven Duque · 2026-03-02
+- [Historic Gothic Architecture of Oxford Entrance](https://www.pexels.com/video/historic-gothic-architecture-of-oxford-entrance-33371586/) · Stephan Leuzinger · 2025-08-09
+- [Charming Archway on Quaint European Street](https://www.pexels.com/video/charming-archway-on-quaint-european-street-36323346/) · Steven Duque · 2026-03-02
+- [Aerial View of The Radcliffe Camera, Oxford](https://www.pexels.com/video/aerial-view-of-the-radcliffe-camera-oxford-35565514/) · Tatianaa Co · 2026-01-08

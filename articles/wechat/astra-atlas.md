@@ -70,7 +70,27 @@
 
 这次全程在云端完成，没用独立显卡。10 秒钟，Blender 实际画了 **240 帧**，每帧 960 × 540。把日志里每帧的用时加起来，光是渲染这 10 秒就用了约 4 分 54 秒。另存的一张 [4K 静帧](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/plate.png)单独渲染了约 34 秒。画面还保留着几何棱角。至于桥到底多长、亭子有几面，仍然得回到史料里去找。
 
-这条新样片收在上面的项目仓库里。回到范例库，还有两个挺有趣的实验，一个可以闭上眼睛听，另一个适合和朋友比一局。
+## 再拍一次，问题出在水里
+
+第二次拍，我把一团团树冠拆成枝条和叶簇，给檐下加了斜撑，也想让远处的山淡一点。试拍出来，画面左边的长亭快看不见了，水里的红栏杆却还清清楚楚。
+
+![试拍画面，左侧水亭颜色很淡，倒影却很鲜艳](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/1440cd2098f517b79d91725abfa12922b5cece14/video/006-shangxia/v2/trial.png)
+
+*看左边那座长亭。水面上下，像是两种天气。*
+
+问题出在计算距离的方式。我让镜头里的景物离得越远，颜色越淡。可一到水面，程序就从反射点开始重新算距离。这样一来，水里的亭子就比真正的亭子“近”了许多。
+
+后来我改用景物在岸上的位置来决定雾色。水上水下，同一根柱子用同一份距离。再加上水面本身的颜色和波纹，倒影终于和楼阁处在同一片暮色里。
+
+![同一机位的两次渲染，上图为第一版，下图为第二版](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/1440cd2098f517b79d91725abfa12922b5cece14/video/006-shangxia/v2/release/compare.jpg)
+
+*两张图都用 27 毫米焦距。留意右亭上方的树梢，再往左看主楼檐下。*
+
+[观看第二版 10 秒宽幅漫游](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/v2/release/lake.mp4) · [查看第二版建模记录](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia/v2)
+
+两版摄影机走过完全相同的路线。第二版换成 1280 × 544 的宽画幅，镜头推近时，桥还留在画面两侧。两段视频都保存在项目仓库里。
+
+现在回到范例库，换个玩法。刚才我们一直盯着画面，接下来的两道题，得把声音也打开。
 
 ## 搜“网球”，听一听球拍碰到球的瞬间
 

@@ -1,5 +1,9 @@
 # 006　圆明园 · 上下天光
 
+[第二版宽幅漫游与制作过程](v2/) · [同机位对照](v2/release/compare.jpg)
+
+## 第一版
+
 [观看 10 秒 MP4](release/lake.mp4?raw=true) · [4K 静帧](release/plate.png) · [六帧预览](release/preview.jpg) · [下载 Blender 工程](lake.blend?raw=true) · [三轮试拍与依据](PROCESS.md)
 
 [![从湖面向上下天光移动](release/cover.jpg)](release/lake.mp4?raw=true)

@@ -4,7 +4,8 @@
 
 | 成片 | 预览 | 时长 | 分辨率 | 帧率 | 帧数 |
 | --- | --- | ---: | --- | ---: | ---: |
-| [006 上下天光](006-shangxia/release/lake.mp4?raw=true) | [六帧](006-shangxia/release/preview.jpg) | 10 秒 | 960 × 540 | 24 fps | 240 |
+| [006 上下天光 · 第二版](006-shangxia/v2/release/lake.mp4?raw=true) | [六帧](006-shangxia/v2/release/preview.jpg) | 10 秒 | 1280 × 544 | 24 fps | 240 |
+| [006 上下天光 · 第一版](006-shangxia/release/lake.mp4?raw=true) | [六帧](006-shangxia/release/preview.jpg) | 10 秒 | 960 × 540 | 24 fps | 240 |
 | [005 圆明园](005-yuanmingyuan/release/garden.mp4?raw=true) | [十六帧](005-yuanmingyuan/release/preview.jpg) | 97 秒 | 1280 × 720 | 24 fps | 2328 |
 | [004 牛津大学](004-oxford/release/oxford.mp4?raw=true) | [五帧](004-oxford/release/preview.jpg) | 34 秒 | 1080 × 1920 | 30 fps | 1020 |
 | [003 耒阳师范附属小学](003-leiyang/release/leiyang.mp4?raw=true) | [八帧](003-leiyang/release/check.jpg) | 52 秒 | 1280 × 720 | 24 fps | 1248 |
@@ -13,7 +14,7 @@
 
 ## 素材与制作
 
-- **006 上下天光**　[Blender 工程与复现步骤](006-shangxia/) · [三轮试拍](006-shangxia/PROCESS.md) · [4K 静帧](006-shangxia/release/plate.png) · [镜头路线](006-shangxia/release/plan.jpg)
+- **006 上下天光**　[第二版工程与图解](006-shangxia/v2/) · [两版对照](006-shangxia/v2/release/compare.jpg) · [Blender 工程与复现步骤](006-shangxia/) · [三轮试拍](006-shangxia/PROCESS.md) · [4K 静帧](006-shangxia/release/plate.png) · [镜头路线](006-shangxia/release/plan.jpg)
 - **005 圆明园**　[四十景图录](005-yuanmingyuan/ATLAS.md)按原册编号提供数字图、方位及来源。对照[史料时间线](005-yuanmingyuan/HISTORY.md)和[分镜](005-yuanmingyuan/README.md)，用[构建脚本](005-yuanmingyuan/edit/build.sh)重新生成地图、配乐和短片。[版本对照](005-yuanmingyuan/README.md#版本与下载)收录 91 秒初剪、97 秒定稿和[独立音轨](005-yuanmingyuan/release/track.wav?raw=true)。
 - **004 牛津大学**　按[来源清单](004-oxford/sources.md)获取五段竖屏实拍素材。按[复剪说明](004-oxford/README.md#复剪)先运行[配乐脚本](004-oxford/edit/score.py)，再运行[剪辑脚本](004-oxford/edit/cut.py)。
 - **003 耒阳**　对照[三期城区图](003-leiyang/maps/compare.png)和[现址街区图](003-leiyang/maps/today.png)。[考证记录](003-leiyang/README.md)区分了当年口述、现代校址与美术推想。[原始数据](003-leiyang/maps/)和[制作脚本](003-leiyang/edit/)可用于重新绘图与剪辑。

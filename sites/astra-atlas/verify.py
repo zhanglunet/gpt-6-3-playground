@@ -3,7 +3,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
-from urllib.request import urlopen
+from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor
 
 root = Path(__file__).parent / "public"
@@ -21,7 +21,7 @@ if len(sys.argv) == 2:
     origin = sys.argv[1].rstrip("/")
     def verify(path):
         url = origin + "/" + ("" if path.name == "index.html" else path.name)
-        with urlopen(url, timeout=20) as response:
+        with urlopen(Request(url, headers={"User-Agent": "AstraAtlasVerifier/1.0 (https://github.com/zhanglunet/gpt-6-3-playground)"}), timeout=20) as response:
             assert response.status == 200 and response.url == url, url
             assert hashlib.sha256(path.read_bytes()).digest() == hashlib.sha256(response.read()).digest(), url
         return path.name

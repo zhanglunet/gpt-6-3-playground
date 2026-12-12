@@ -4,7 +4,7 @@
 
 ## Astra Atlas · GPT-6.3 范例库
 
-[访问公开站点](https://astra-examples-zhanglunet.shuo3-com.chatgpt.site) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
+[访问公开站点](https://astra-atlas-zhanglunet.pages.dev/) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
 
 按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
 

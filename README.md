@@ -2,6 +2,12 @@
 
 这里记录 GPT 6.3 的视频制作、图像生成、编程和信息提取实验。每个项目保留任务描述、制作过程和验证结果，方便回看作品或重新测试。
 
+## Astra Atlas · GPT-6.3 范例库
+
+[访问公开站点](https://astra-examples-zhanglunet.shuo3-com.chatgpt.site) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
+
+按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
+
 ## 视频作品
 
 | 成片 MP4 | 时长 | 画面 | 制作记录 |

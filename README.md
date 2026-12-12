@@ -6,12 +6,21 @@
 
 | 成片 MP4 | 时长 | 画面 | 制作记录 |
 | --- | --- | --- | --- |
+| [005 圆明园 · 后湖的石阶](video/005-yuanmingyuan/release/garden.mp4?raw=true) | 97 秒 | 清宫画册、照片与 AI 复原 | [四十景图录](video/005-yuanmingyuan/ATLAS.md) · [年代与位置](video/005-yuanmingyuan/HISTORY.md) |
 | [004 牛津大学 · 屋顶与街道](video/004-oxford/release/oxford.mp4?raw=true) | 34 秒 | 竖屏实拍 | [五段素材来源](video/004-oxford/sources.md) · [分镜与配乐](video/004-oxford/README.md) |
 | [003 耒阳 · 通往附小的小路](video/003-leiyang/release/leiyang.mp4?raw=true) | 52 秒 | 地图与 AI 情景推想 | [今昔地图与校址考证](video/003-leiyang/README.md) |
 | [002 长沙 · 记忆里的回家路](video/002-xiyuan-beili/release/xiyuan.mp4?raw=true) | 52 秒 | 纪录片片段与 AI 复原 | [八轮修改对照](video/002-xiyuan-beili/PROCESS.md) |
 | [001 小球弹跳](video/001-bounce/bounce.mp4?raw=true) | 6 秒 | 无声动画 | [提示词与逐帧检查](video/README.md#提示词) |
 
 [查看全部预览、分辨率、帧率和剪辑脚本](video/README.md)。如果浏览器无法直接播放，请下载 MP4 后观看。
+
+## 圆明园 · 后湖的石阶
+
+[观看 97 秒短片](video/005-yuanmingyuan/release/garden.mp4?raw=true) · [分镜与制作](video/005-yuanmingyuan/) · [四十幅合览](video/005-yuanmingyuan/release/atlas.jpg) · [水系与今址](video/005-yuanmingyuan/release/map.png)
+
+从后湖北岸的一张遗址照片出发，循乾隆九年画册看上下天光、碧桐书院和方壶胜境，再对读长春园谐奇趣的铜版画和废墟照片。三处复原均为 AI 推想，图录按景列出位置、原图和出处。
+
+[![圆明园实景、绘画与复原对照](video/005-yuanmingyuan/release/preview.jpg)](video/005-yuanmingyuan/release/garden.mp4?raw=true)
 
 ## 牛津大学 · 屋顶与街道
 

@@ -18,6 +18,8 @@
 
 [观看 97 秒短片](video/005-yuanmingyuan/release/garden.mp4?raw=true) · [分镜与制作](video/005-yuanmingyuan/) · [四十幅合览](video/005-yuanmingyuan/release/atlas.jpg) · [水系与今址](video/005-yuanmingyuan/release/map.png)
 
+[91 秒初剪](video/005-yuanmingyuan/drafts/rough.mp4?raw=true) · [定稿音轨 WAV](video/005-yuanmingyuan/release/track.wav?raw=true) · [四十景资料表 CSV](video/005-yuanmingyuan/archive/scenes.csv) · [版本对照与下载](video/005-yuanmingyuan/README.md#版本与下载)
+
 从后湖北岸的一张遗址照片出发，循乾隆九年画册看上下天光、碧桐书院和方壶胜境，再对读长春园谐奇趣的铜版画和废墟照片。三处复原均为 AI 推想，图录按景列出位置、原图和出处。
 
 [![圆明园实景、绘画与复原对照](video/005-yuanmingyuan/release/preview.jpg)](video/005-yuanmingyuan/release/garden.mp4?raw=true)

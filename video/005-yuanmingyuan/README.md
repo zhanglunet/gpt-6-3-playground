@@ -6,6 +6,17 @@
 
 [![圆明园十六帧预览](release/preview.jpg)](release/garden.mp4?raw=true)
 
+## 版本与下载
+
+| 文件 | 内容 |
+| --- | --- |
+| [97 秒定稿](release/garden.mp4?raw=true) · [十六帧预览](release/preview.jpg) | 1280 × 720，24 fps，共 2328 帧。第 64 至 70 秒加入伊兰泰的《谐奇趣南面》，随后切到奥尔末拍摄的废墟。 |
+| [91 秒初剪](drafts/rough.mp4?raw=true) · [十五帧预览](drafts/rough.jpg) | 2184 帧。第 64 秒从上下天光改建直接转到废墟照片。另存[剪辑前的分镜检查图](drafts/storyboard.jpg)。 |
+| [定稿配乐与环境声](release/track.wav?raw=true) | 97 秒立体声 WAV，44.1 kHz、16 位 PCM。音乐、鸟鸣、风雨和钟声已混合。 |
+| [四十景资料表](archive/scenes.csv) · [逐景图录](ATLAS.md) | 按册页编号检索景名、相对位置、数字图、现代参考坐标与授权。31 景有现代同名点，9 景的坐标留空。 |
+
+[仓库首页](../../README.md) · [全部视频](../README.md) · [归档校验值](SHA256SUMS)
+
 ## 画面依据
 
 影片用真实照片、清代图像和三幅 AI 静帧剪辑，辅以镜头推拉、转场、动态地图、字幕和合成音乐。复原以 1744 年册页为依据。它没有还原全园，也没有逐栋测绘。画中时间是作品的年代，不能据此认定每栋建筑都在当年落成。
@@ -28,7 +39,9 @@
 - [edit/](edit/) 保存音乐、画面和构建脚本。音乐以五声音阶写成，合成拨弦、吹管、钟声、风雨和鸟鸣。未使用现场录音或清代乐谱。
 - [release/](release/) 保存 H.264 / AAC 成片、缩览、地图和抽帧。复剪会重新写入该目录，先备份个人改版。
 
-在 Linux 安装 FFmpeg、Noto CJK 字体、Python 3，在本目录运行以下命令。脚本使用已保存的图片和坐标，可离线剪辑。
+在 Linux 安装 FFmpeg、Noto CJK 字体、Python 3，在本目录运行以下命令。脚本使用已保存的图片和坐标，可离线剪辑。构建脚本生成 97 秒定稿，初剪单独归档。重新合成的音轨写入本目录的 `track.wav`，已发布的音轨保存在 `release/track.wav`。
+
+下载完整项目后，在本目录执行 `sha256sum -c SHA256SUMS` 可检查脚本、素材、初剪与成片。建议在复剪前校验，编码器和字体版本会影响重新生成的文件。
 
 ```sh
 python3 -m pip install numpy scipy pillow

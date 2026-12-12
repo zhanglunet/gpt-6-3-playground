@@ -12,7 +12,7 @@
 
 ## 素材与制作
 
-- **005 圆明园**　[四十景图录](005-yuanmingyuan/ATLAS.md)按原册编号提供数字图、方位及来源。对照[史料时间线](005-yuanmingyuan/HISTORY.md)和[分镜](005-yuanmingyuan/README.md)，用[构建脚本](005-yuanmingyuan/edit/build.sh)重新生成地图、配乐和短片。
+- **005 圆明园**　[四十景图录](005-yuanmingyuan/ATLAS.md)按原册编号提供数字图、方位及来源。对照[史料时间线](005-yuanmingyuan/HISTORY.md)和[分镜](005-yuanmingyuan/README.md)，用[构建脚本](005-yuanmingyuan/edit/build.sh)重新生成地图、配乐和短片。[版本对照](005-yuanmingyuan/README.md#版本与下载)收录 91 秒初剪、97 秒定稿和[独立音轨](005-yuanmingyuan/release/track.wav?raw=true)。
 - **004 牛津大学**　按[来源清单](004-oxford/sources.md)获取五段竖屏实拍素材。按[复剪说明](004-oxford/README.md#复剪)先运行[配乐脚本](004-oxford/edit/score.py)，再运行[剪辑脚本](004-oxford/edit/cut.py)。
 - **003 耒阳**　对照[三期城区图](003-leiyang/maps/compare.png)和[现址街区图](003-leiyang/maps/today.png)。[考证记录](003-leiyang/README.md)区分了当年口述、现代校址与美术推想。[原始数据](003-leiyang/maps/)和[制作脚本](003-leiyang/edit/)可用于重新绘图与剪辑。
 - **002 西园北里**　先查[央视片源和时间码](002-xiyuan-beili/README.md)，再看[八轮修改](002-xiyuan-beili/PROCESS.md)。[复剪脚本](002-xiyuan-beili/edit/rebuild.sh)会比对重建结果与归档成片。

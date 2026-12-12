@@ -2,15 +2,28 @@
 
 这里记录 GPT 6.3 的视频制作、图像生成、编程和信息提取实验。每个项目保留任务描述、制作过程和验证结果，方便回看作品或重新测试。
 
+## 视频作品
+
+| 成片 MP4 | 时长 | 画面 | 制作记录 |
+| --- | --- | --- | --- |
+| [004 牛津大学 · 屋顶与街道](video/004-oxford/release/oxford.mp4?raw=true) | 34 秒 | 竖屏实拍 | [五段素材来源](video/004-oxford/sources.md) · [分镜与配乐](video/004-oxford/README.md) |
+| [003 耒阳 · 通往附小的小路](video/003-leiyang/release/leiyang.mp4?raw=true) | 52 秒 | 地图与 AI 情景推想 | [今昔地图与校址考证](video/003-leiyang/README.md) |
+| [002 长沙 · 记忆里的回家路](video/002-xiyuan-beili/release/xiyuan.mp4?raw=true) | 52 秒 | 纪录片片段与 AI 复原 | [八轮修改对照](video/002-xiyuan-beili/PROCESS.md) |
+| [001 小球弹跳](video/001-bounce/bounce.mp4?raw=true) | 6 秒 | 无声动画 | [提示词与逐帧检查](video/README.md#提示词) |
+
+[查看全部预览、分辨率、帧率和剪辑脚本](video/README.md)。如果浏览器无法直接播放，请下载 MP4 后观看。
+
 ## 牛津大学 · 屋顶与街道
 
-[观看 34 秒竖屏短片](video/004-oxford/release/oxford.mp4?raw=true) · [实拍来源、分镜和复剪](video/004-oxford/)
+[观看 34 秒竖屏短片](video/004-oxford/release/oxford.mp4?raw=true) · [摄影师与实拍来源](video/004-oxford/sources.md) · [分镜与复剪](video/004-oxford/README.md)
+
+从街区上空望向万灵学院双塔，镜头沿石窗抬起，再从赫特福德桥落到路人身上，最后停在拉德克利夫图书馆的穹顶。五段素材于 2025 至 2026 年发布，拍摄日期未核实。配乐、钟声和脚步声均由脚本合成。
 
 [![牛津大学实拍五帧](video/004-oxford/release/preview.jpg)](video/004-oxford/release/oxford.mp4?raw=true)
 
 ## 耒阳师范附属小学 · 通往附小的小路
 
-**[观看 52 秒短片](video/003-leiyang/release/leiyang.mp4?raw=true)** · [地图、分镜与复剪](video/003-leiyang/README.md) · [校园今址](video/003-leiyang/maps/today.png)
+**[观看 52 秒短片](video/003-leiyang/release/leiyang.mp4?raw=true)** · [地图、分镜与复剪](video/003-leiyang/README.md) · [八帧预览](video/003-leiyang/release/check.jpg) · [校园今址](video/003-leiyang/maps/today.png)
 
 从一条通往校门的小路，回望 1979 年的湖南耒阳。影片对照 1975、1980、2020 三期建筑占地估算与现代街区图。尚未找到当年校门和小路的测绘图，校园生活镜头均标为 AI 情景推想。
 
@@ -59,7 +72,6 @@
 
 | 目录 | 任务 | 可查看的内容 |
 | --- | --- | --- |
-| [video/001-bounce/](video/001-bounce/) | 小球弹跳 | [6 秒视频](video/001-bounce/bounce.mp4?raw=true) · [动图和逐帧验证](video/README.md) |
 | [images/](images/) | 静物构图 | 检查物品数量、颜色、方位和光影的示例提示词 |
 | [coding/](coding/) | 合并时间段 | Python 函数要求、边界条件和测试样例 |
 | [other/](other/) | 会议纪要 | 信息提取示例和缺失信息的处理方法 |

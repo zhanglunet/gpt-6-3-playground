@@ -8,6 +8,8 @@
 
 按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [391 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中五部本站作品提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
 
+**公众号文章**　[从一条长沙老巷说起，我把 406 条 GPT-6.3 范例做成了一个网站](articles/wechat/astra-atlas.md) · [Markdown 原稿](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/main/articles/wechat/astra-atlas.md)
+
 ### 网站自动部署
 
 [查看部署记录](https://github.com/zhanglunet/gpt-6-3-playground/actions/workflows/astra-pages.yml) · [首次授权与故障排查](sites/astra-atlas/README.md#自动部署) · [工作流配置](.github/workflows/astra-pages.yml)

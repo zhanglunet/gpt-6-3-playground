@@ -1,52 +1,50 @@
-# 从一条长沙老巷说起，我把 406 条 GPT-6.3 范例做成了一个网站
+# 用 AI 复原圆明园，曲桥该不该留？从一部短片看 406 条 GPT-6.3 范例
 
-复原 1985 年长沙西园北里 18 号附近的那条巷子时，我和 AI 来回改了八轮。
+我做了一部 97 秒的短片，叫《圆明园 · 后湖的石阶》。剪到一半，最让我犹豫的，是画面里两座漂亮的水亭和通往它们的曲桥。
 
-第一版，巷子太窄，房子太矮，也太破旧。第二版，路又宽了。我想了想，终于找到一个比“再窄一点”更有用的说法。
+要不要留下它们？答案取决于你想回到哪一年。
 
-**那条巷子，大概只够过一辆小轿车。**
+## 同一片湖面，隔了 269 年
 
-左边是周南中学的高墙。右边是一栋栋民国时期留下来的二层楼，几户人家合住。大门朝巷子开，推开门，先是一个小院，房子在后面。靠门这一侧，楼上还有个天台。
+先看一张照片。2013 年春天，摄影者站在圆明园后湖边，拍下了对岸伸向水面的几级石阶。这里曾是圆明园四十景之一的“上下天光”。
 
-到第五版，麻石路、乘凉的街坊、放学回家的孩子都有了。可我顺着画面往家里走，还是觉得不对。右边的房子怎么又连成了一排？
+![后湖北岸的上下天光遗址与临水石阶](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/cea4d40503b8caa9c088630f36ba6ade346b81fe/video/005-yuanmingyuan/archive/2013.jpg)
 
-![西园北里第五版构图，巷子两边有乘凉的街坊](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/cea4d40503b8caa9c088630f36ba6ade346b81fe/video/002-xiyuan-beili/art/v05.png)
+*上下天光遗址，颐园新居摄于 2013 年 3 月 18 日。[照片来源](https://commons.wikimedia.org/wiki/File:上下天光遗址_20130318.JPG) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)*
 
-*西园北里第五版，AI 情景推想。巷子里的生活有些像了，住宅的布局还得改。*
-
-后来，我们找到了央视《长沙岁月》里的街巷镜头，也找到了老照片。最后一版沿着原片里的台阶、弯道和屋檐做复原。即便如此，现有资料仍然无法把镜头里的某扇门认定为 18 号。
-
-这段经历改变了我看 AI 作品的习惯。现在看到一段很像真的视频，我最想问的是，**作者手里最初有什么？中间改过什么？哪些地方连作者也拿不准？**
-
-带着这几个问题，我做了一个可以边看作品、边找出处的网站。
-
-**[Astra Atlas · GPT-6.3 范例库](https://astra-atlas-zhanglunet.pages.dev/)**
-
-https://astra-atlas-zhanglunet.pages.dev/
-
-网站已经公开，不用注册。第一次打开，我建议先搜三个词。
-
-## 搜“圆明园”，看同一个地方怎么拍两遍
-
-搜索结果里，有一条是社区作者 [@shenfanlaogou 的 Blender 作品](https://x.com/shenfanlaogou/status/2131538187952771177)，另一条是我做的 97 秒短片《圆明园 · 后湖的石阶》。
-
-看第一条，可以留意镜头移动时，前面的树怎样遮住后面的屋檐。看第二条，我想请你先盯住湖边的几级石阶。
-
-2013 年的一张遗址照片里，石阶从岸边伸向水面。翻到乾隆九年，也就是 1744 年的《圆明园四十景图咏》第八景，同一带的岸边画着一座二层楼。两侧的曲桥折了几道弯，通向水亭。
+再把时间往前拨 269 年。翻开乾隆九年（1744 年）的《圆明园四十景图咏》，第八幅画的就是这里。顺着二层楼向两边看，曲桥在湖面上折了几道弯，尽头各有一座水亭。
 
 ![清代《圆明园四十景图咏》第八景上下天光](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/cea4d40503b8caa9c088630f36ba6ade346b81fe/video/005-yuanmingyuan/archive/08.jpg)
 
 *《上下天光》，清代唐岱、沈源绘。[数字图来源](https://commons.wikimedia.org/wiki/File:Island_of_Heavenly_Light.jpg) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)*
 
+我请 AI 把视角降到对岸，想看看站在湖边平视这座楼，会看到怎样的景象。你可以对照两张图，找找桥在哪儿转弯，亭子离岸有多远。
+
 ![依据乾隆九年画册推想的上下天光，临水楼阁两侧伸出曲桥](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/cea4d40503b8caa9c088630f36ba6ade346b81fe/video/005-yuanmingyuan/art/lake.png)
 
 *依据古画与遗址照片生成的 AI 复原图。建筑比例、栏杆样式和植被含有推想，图片按 CC BY-SA 3.0 分享。*
 
-这两座水亭该不该留？得先问，**你要拍哪一年的圆明园？**
+我原以为，有了这幅古画，就能知道 1860 年焚园前夕的湖面是什么样子。可一查改建记录，才发现中间隔着一次大变化。
 
-据[书格整理的《圆明园四十景图咏》](https://shuge.org/ebook/yuanming-yuan-si-shi-jing/)，道光七年，也就是 1827 年，上下天光改建时拆去了曲桥和水亭。如果把这幅画直接放进一部讲述 1860 年焚园前夕的影片，最漂亮的那段曲桥，就可能放错了年代。
+据[书格整理的《圆明园四十景图咏》](https://shuge.org/ebook/yuanming-yuan-si-shi-jing/)，道光七年（1827 年），上下天光改建时拆去了曲桥和水亭。这条记载还需要工程原档印证，已经足以提醒我，不能把乾隆年间的景色直接搬到咸丰年间。
 
-所以我把这组画面标为“据 1744 年古画复原”。片中用到了三幅 AI 静帧，配合古画、照片、地图和镜头推拉。想自己对照的读者，可以翻看[四十景逐幅图录](https://github.com/zhanglunet/gpt-6-3-playground/blob/main/video/005-yuanmingyuan/ATLAS.md)。
+**最后，我留下了曲桥，也在画面上写明了依据的年代。** 至于今天岸边这几级石阶究竟建于何时，我还没找到确切答案。
+
+[观看《圆明园 · 后湖的石阶》及制作记录](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/005-yuanmingyuan) · [翻阅四十景图录](https://github.com/zhanglunet/gpt-6-3-playground/blob/main/video/005-yuanmingyuan/ATLAS.md)
+
+## 在范例库里搜“圆明园”，能看到两种拍法
+
+做完短片，我想看看别人怎么用 AI 处理类似的题材。于是我把自己的实验、官方演示和社区作者公开分享的作品整理到一个可以搜索、播放和追溯出处的网站里。
+
+**[Astra Atlas · GPT-6.3 范例库](https://astra-atlas-zhanglunet.pages.dev/)**
+
+搜索“圆明园”，可以把我的短片和[社区作者 @shenfanlaogou 的 Blender 作品](https://x.com/shenfanlaogou/status/2131538187952771177)放在一起看。
+
+看 Blender 那条时，留意镜头往前走，近处的树怎样一点点遮住远处的屋檐。这是三维场景很有意思的地方，换个位置，眼前的景物关系就变了。
+
+我的短片用了三幅 AI 静帧，配合古画、照片、地图和镜头推拉。可以直接拖到 **第 64 秒**，看伊兰泰笔下的谐奇趣南面，再看奥尔末拍下的废墟。试着在两幅画面里找同一扇拱门。你能认出多少原来的轮廓？
+
+看完这两条，再换两个关键词。一个考验 AI 能不能听出球路，另一个，你也可以参加。
 
 ## 搜“网球”，听一听球拍碰到球的瞬间
 
@@ -80,16 +78,14 @@ Astra 把击球声与画面里的球员动作、球的位置对应起来，估�
 
 这 406 条里，有 7 条官方演示、13 条作者项目、5 条本站实验，另外 381 条来自 [Flowith 的开放社区索引](https://github.com/flowith-ai/awesome-gpt-6.3-astra)。社区部分按帖子计数，同一件作品可能出现多次。我没有逐一复现，也无法独立核实每条作品使用的模型版本。部分外部视频需要登录原平台，或者会受网络环境影响。
 
-最后，再说回西园北里。
+## 如果再拍一次圆明园
 
-如果你也想试着复原一个熟悉的地方，拿张纸，从街口往家走一遍。路有多宽？哪边是围墙？推开门，先看见院子，还是先看见楼梯？
+我想把镜头固定在后湖对岸，连续放三幅画面。第一幅是 1744 年画里的楼阁和曲桥，第二幅尝试表现改建后的湖岸，第三幅回到 2013 年照片里的石阶。
 
-我试了八轮才发现，最管用的那句提示词，可能就是一句家常话。
+现在最缺的是中间那一幅。知道桥拆了，还得弄清楼改成了什么样，岸线又变了多少。要是你见过道光年间上下天光的图样，欢迎在留言区告诉我出处。
 
-**“那条巷子，大概只够过一辆小轿车。”**
-
-换成你记忆里的那条路，你会先告诉 AI 哪个细节？欢迎留言。
+如果让你从圆明园四十景里挑一景，站到画里去看一眼，你会选哪里？
 
 ---
 
-[打开 Astra Atlas 范例库](https://astra-atlas-zhanglunet.pages.dev/) · [看西园北里八轮修改记录](https://github.com/zhanglunet/gpt-6-3-playground/blob/main/video/002-xiyuan-beili/PROCESS.md) · [查看网站源码](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/sites/astra-atlas)
+[打开 Astra Atlas，搜索“圆明园”](https://astra-atlas-zhanglunet.pages.dev/) · [查看网站源码](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/sites/astra-atlas)

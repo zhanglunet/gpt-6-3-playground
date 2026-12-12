@@ -19,3 +19,14 @@ python tools/verify_assets.py
 python tools/inspect_scene.py
 python render.py 1 --size 960 408 --samples 6 --out work/preview
 ```
+
+## 补拍工程
+
+[下载 close.blend](close.blend?raw=true) · [补拍机位](release/close-camera.csv) · [机位与链接核验](release/close-scene.json) · [选景和调整](tests/#加长版试拍) · [22 秒完整音轨](release/director-score.flac?raw=true)
+
+将两个工程解压或下载到同一个文件夹，保留文件名。主工程 `lake.blend` 可独立打开，`close.blend` 从它读取楼、桥、天空、树木和水面，再加三个镜头。打开后拖动时间线，第 1 帧在水亭前，第 97 帧走进长亭，第 193 帧从湖上转向石阶。两个工程分别渲染，剪接时再配声。
+
+```bash
+python tools/inspect_extension.py
+python render.py 97 --project close.blend --size 960 408 --samples 5 --out work/preview-close
+```

@@ -1,0 +1,81 @@
+{
+  "blender": "4.3.0",
+  "linked": "//lake.blend",
+  "file_images": 23,
+  "samples": 28,
+  "objects": 2724,
+  "checked_camera_poses": 288,
+  "architecture_meshes_tested": 25,
+  "cuts": [
+    {
+      "take": "01 • 水亭 / Glide",
+      "path_length_units": 14.209,
+      "nearest_structure": "East pavilion · eave and gable",
+      "nearest_frame": 96,
+      "min_clearance_units": 6.4266,
+      "min_roof_headroom_pct": 4.09,
+      "min_stair_footroom_pct": 4.83,
+      "pavilion_start_headroom_pct": 5.97
+    },
+    {
+      "take": "02 • 长廊 / Through",
+      "path_length_units": 5.616,
+      "nearest_structure": "Boardwalk • four reaches",
+      "nearest_frame": 192,
+      "min_clearance_units": 0.8235,
+      "min_roof_headroom_pct": 3.12,
+      "min_stair_footroom_pct": -3.02
+    },
+    {
+      "take": "03 • 石阶 / Return",
+      "path_length_units": 11.532,
+      "nearest_structure": "Seven assumed steps • landing",
+      "nearest_frame": 288,
+      "min_clearance_units": 16.2857,
+      "min_roof_headroom_pct": 5.0,
+      "min_stair_footroom_pct": 3.92
+    }
+  ],
+  "wind": [
+    [
+      1,
+      0.056906,
+      0.87199
+    ],
+    [
+      96,
+      -0.471251,
+      0.230533
+    ],
+    [
+      97,
+      -0.471171,
+      0.243783
+    ],
+    [
+      192,
+      -0.759339,
+      -0.237456
+    ],
+    [
+      193,
+      -0.759676,
+      -0.18264
+    ],
+    [
+      240,
+      0.272832,
+      0.309964
+    ],
+    [
+      270,
+      0.560879,
+      -0.220126
+    ],
+    [
+      288,
+      0.123448,
+      -0.619045
+    ]
+  ]
+}

@@ -1,0 +1,117 @@
+--- a/extension.py
++++ b/extension.py
+@@ -24 +23,0 @@
+-        ("farRock", "5e5949"),
+@@ -54,2 +53,3 @@
+-                    relief = (
+-                        8 * (1 + 0.36 * cos(y * 0.132) + 0.44 * sin(y * 0.075))
++                    z += exp(-(((u - 27) / 12.54) ** 2)) * (
++                        (8 + 13 * layer)
++                        * (1 + 0.36 * cos(y * 0.132) + 0.44 * sin(y * 0.075))
+@@ -58,12 +57,0 @@
+-                    if layer:
+-                        cut = noise.fractal(
+-                            V((x * 0.064, y * 0.037, 7.61)), 0.93, 2.3, 5
+-                        )
+-                        relief = (
+-                            20
+-                            + 2.9 * cos(y * 0.083)
+-                            + 3.3 * sin(y * 0.053)
+-                            + 6.6 * cut
+-                            + k * 3.75
+-                        )
+-                    z += exp(-(((u - 27) / 12.54) ** 2)) * relief
+@@ -120,42 +107,0 @@
+-        # Break the empty bank with two scales of trees and broken boulders.
+-        # The west view looks through the opposite water pavilion in the +X direction.
+-        if sign == 1:
+-            S = random.Random(381)
+-            stones = sorted(
+-                {obj.data for obj in s.objects if obj.name.startswith("Lake margin")},
+-                key=lambda m: m.name,
+-            )
+-            assert stones
+-            faceted = []
+-            for mesh in stones:
+-                mesh = mesh.copy()
+-                for j in range(len(mesh.materials)):
+-                    mesh.materials[j] = materials["farRock"]
+-                faceted.append(mesh)
+-            for j in range(283):
+-                y = S.uniform(-96, 10)
+-                shore = 88 + 7 * sin(y * 0.085) + 3 * cos(y * 0.194) - 2
+-                if j < 196:
+-                    x = shore + S.uniform(1.3, 4.8)
+-                    rock = b.data.objects.new("Far landing stone", S.choice(faceted))
+-                    bank.objects.link(rock)
+-                    rock.rotation_euler[2] = S.random() * 2 * pi
+-                    size = S.uniform(0.57, 2.4)
+-                    heights = [p[2] for p in rock.bound_box]
+-                    rock.dimensions = (
+-                        size * S.uniform(0.62, 1.2),
+-                        size,
+-                        S.uniform(0.56, 1.56),
+-                    )
+-                    rock.location = (x, y, -0.38 - min(heights) * rock.scale.z)
+-                else:
+-                    x = shore + S.uniform(3.4, 7.6)
+-                    r = S.uniform(0.16, 0.47)
+-                    rot = S.uniform(0, 2 * pi)
+-                    for piece in ("leaves", "bark"):
+-                        ob = b.data.objects.new("Far sapling", far["canopy", piece])
+-                        bank.objects.link(ob)
+-                        ob.location = (x, y, 0.071)
+-                        ob.scale = (r * 1.76, r * 1.76, r)
+-                        ob.rotation_euler[2] = rot
+-
+@@ -173 +119 @@
+-            26.8 - 4.62 * u,
++            26.8 - 2.75 * u,
+@@ -179,2 +125,2 @@
+-            (-4.8 + 0.6 * u, -3.69 + 1.15 * u, 5.721 + 0.428 * u),
+-            26.1 - 3.8 * u,
++            (-4.8 + 0.6 * u, -3.69 + 1.15 * u, 5.22 + 0.471 * u),
++            28.4 - 4.2 * u,
+@@ -184 +130 @@
+-        (-11.2 + 11.2 * u, -27.8 + 2.7 * u, 2.79 + 0.51 * u),
++        (-10.1 + 10.12 * u, -25.1 + 4.12 * u, 2.51 + 0.63 * u),
+@@ -186 +132 @@
+-        27.2 - 3.2 * u,
++        27.68 - 3.66 * u,
+@@ -190,33 +135,0 @@
+-def link_or_extend(coll):
+-    """Keep the main set linked, but let willow tips move to the end of the longer take."""
+-    if not coll.name.startswith("06"):
+-        s.collection.children.link(coll)
+-        return
+-    trees = group("06 • 岸树 / Extended wind")
+-    moving = {}
+-    for obj in coll.objects:
+-        data = obj.data
+-        if not (
+-            obj.type == "MESH"
+-            and data.shape_keys
+-            and data.shape_keys.key_blocks.get("Wind 1")
+-        ):
+-            trees.objects.link(obj)
+-            continue
+-        if data not in moving:
+-            mesh = moving[data] = data.copy()
+-            shape = mesh.shape_keys
+-            shape.animation_data_clear()
+-            for k in range(2):
+-                key = shape.key_blocks[f"Wind {k + 1}"]
+-                for f in range(-15, 309, 6):
+-                    key.value = 0.67 * sin(f * 0.055 + k * pi / 2) + 0.23 * sin(
+-                        f * 0.094 + k
+-                    )
+-                    key.keyframe_insert(data_path="value", frame=f)
+-        obj = obj.copy()
+-        obj.data = moving[data]
+-        trees.objects.link(obj)
+-    assert len(moving) == 1
+-
+-
+@@ -236 +149 @@
+-        link_or_extend(coll)
++        s.collection.children.link(coll)

@@ -2,6 +2,14 @@
 
 这里记录 GPT 6.3 的视频制作、图像生成、编程和信息提取实验。每个项目保留任务描述、制作过程和验证结果，方便回看作品或重新测试。
 
+## 耒阳师范附属小学 · 通往附小的小路
+
+**[观看 52 秒短片](video/003-leiyang/release/leiyang.mp4?raw=true)** · [地图、分镜与复剪](video/003-leiyang/README.md) · [校园今址](video/003-leiyang/maps/today.png)
+
+从一条通往校门的小路，回望 1979 年的湖南耒阳。影片对照 1975、1980、2020 三期建筑占地估算与现代街区图。尚未找到当年校门和小路的测绘图，校园生活镜头均标为 AI 情景推想。
+
+[![三期耒阳城区图](video/003-leiyang/maps/compare.png)](video/003-leiyang/)
+
 ## 西园北里 · 记忆里的回家路
 
 **[下载 52 秒短片](video/002-xiyuan-beili/release/xiyuan.mp4?raw=true)** · [查看八轮复原对照](video/002-xiyuan-beili/PROCESS.md) · [查阅史料与时间码](video/002-xiyuan-beili/README.md) · [本地复剪](video/002-xiyuan-beili/PROCESS.md#本地复剪)

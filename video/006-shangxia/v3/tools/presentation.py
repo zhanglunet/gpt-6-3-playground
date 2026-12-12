@@ -137,8 +137,47 @@ def contact():
     board.save(out / "keyframes.jpg", quality=94, subsampling=0)
 
 
+def director():
+    """Four timestamps from the final uncompressed render, placed in reading order."""
+    board = Image.new("RGB", (1280, 4 * 621), paper)
+    d = ImageDraw.Draw(board)
+    for i, (directory, frame, timecode, section) in enumerate(
+        [
+            ("frames", 25, "00∶01", "湖面推进"),
+            ("close", 25, "00∶11", "掠过水亭"),
+            ("close", 109, "00∶14.5", "穿过长亭"),
+            ("close", 283, "00∶21.75", "回到石阶"),
+        ]
+    ):
+        y = i * 621
+        put(d, 31, y + 37, f"0{i+1}", 27, accent, "lm", False)
+        d.line((92, y + 18, 92, y + 58), fill="#c4bbab", width=2)
+        put(d, 119, y + 37, section, 34)
+        put(d, 1247, y + 37, timecode, 27, muted, "rm", False)
+        board.paste(
+            scaled(original(work / directory / f"{frame:04d}.png"), 1280, 544),
+            (0, y + 77),
+        )
+    board.save(out / "director-shots.jpg", quality=94, subsampling=0)
+    close_stills()
+
+
+def close_stills():
+    for f, label in [(1, "pavilion"), (97, "gallery"), (288, "landing")]:
+        scaled(original(work / "close" / f"{f:04d}.png"), 1536, 653).save(
+            out / (label + ".jpg"), quality=95, subsampling=0
+        )
+
+
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("modes", nargs="*", default=["plate", "viewer", "labels", "contact"])
     for name in p.parse_args().modes:
-        {"plate": plate, "viewer": viewer, "labels": labels, "contact": contact}[name]()
+        {
+            "plate": plate,
+            "viewer": viewer,
+            "labels": labels,
+            "contact": contact,
+            "director": director,
+            "close-stills": close_stills,
+        }[name]()

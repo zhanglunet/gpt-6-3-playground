@@ -75,3 +75,9 @@
 [补拍场景核验](release/close-scene.json)检查了 288 组相机位置、朝向、焦距和主要建筑网格的最近距离。最近的是长亭尽头的曲桥，镜头离它约 0.82 个模型单位。这个数只针对建筑网格，树木、倒影和远岸还要看试帧。[逐帧机位表](release/close-camera.csv)记录的是模型坐标。
 
 补拍沿用 Cycles 与 OpenImageDenoise。新版 [22 秒音轨](release/director-score.flac)延展了拨弦和气息声，进长亭时加上相距 25 和 38 毫秒的左右反射声，靠近石阶后加大水声。另存[环境声](release/director-ambience.flac)以便重新配乐。
+
+## 九　俯视图上画出移动路线
+
+[四段机位图](release/plan.jpg)与[无标记的俯视原图](release/top.png)来自同一套模型。[overhead.py](tools/overhead.py)临时把摄影机移到上空，改为正交投影，按 2048 × 1536 渲染。俯视镜头与动画同时运行，优先级较低，[用时记录](release/top.json)包含等待处理器的时间。
+
+[tracks.py](tools/tracks.py)读取上方镜头的中心、画幅宽度和两份机位表。把每一帧的 X、Y 坐标映到图上，再按顺序连线。圆点标记起点，箭头沿摄影机移动方向。镜头看向的位置与移动方向可以不同。这张图只说明场景里的相对位置，不标真实方位和地理比例。

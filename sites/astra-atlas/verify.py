@@ -15,6 +15,18 @@ for item in records:
     assert item["url"].startswith("https://") and item["t"]
     if item["img"].endswith(".webp"):
         assert (root / item["img"]).exists()
+    if item.get("video"):
+        source = item["video"]
+        if source.startswith("media/"):
+            path = root / source
+            assert path.is_file() and path.stat().st_size < 25 * 1024**2, source
+            with path.open("rb") as movie:
+                assert movie.read(8)[4:] == b"ftyp", source
+        else:
+            assert source.startswith("https://"), source
+    if item.get("cover"):
+        assert item["cover"].startswith("https://"), item["id"]
+print(sum(bool(item.get("video")) for item in examples), "video entries")
 for name in ["app.js","style.css","index.html","mark.svg","tennis.svg","bath.svg","ocean.svg","car.svg"] + [f"v{i}.svg" for i in range(10)]:
     assert (root / name).is_file(), name
 print(f"{len(examples)} examples, {len(references)} references")

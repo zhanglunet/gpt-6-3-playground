@@ -22,14 +22,70 @@ const tags=['影音创作','3D 仿真','互动游戏','网页设计','编程开�
 const colors=[['#f3ecff','#7040ab'],['#e7f2ff','#205ca9'],['#dbf6ec','#157456'],['#fff1d6','#995311'],['#e5edff','#3457c4'],['#ffedf3','#ab3764'],['#e2f5f7','#176970'],['#ffeded','#ab4243'],['#f0f0f8','#5a567f'],['#f3f2ee','#685e41']];
 function badge(x){let [bg,fg]=colors[(tags.indexOf(x)+10)%10];return '<span class="badge" style="--bg:'+bg+';--fg:'+fg+'">'+x+'</span>'}
 function src(x){return '<span class="type">'+icon(x.startsWith('官方')?'official':x=='作者项目'?'user':x=='本站实验'?'lab':'world')+x+'</span>'}
-function thumb(o){let img=o.img.endsWith('webp')?o.img:['tennis','ocean','car','bath'].includes(o.img)?o.img+'.svg':'v'+(all.indexOf(o)%10)+'.svg';return '<img class="thumb" alt="" src="'+img+'">'}
+const playMark='<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4q0-2 2-1l13 8q1.5 1 0 2L8 21q-2 1-2-1Z"/></svg>';
+function thumb(o){
+ const img=o.img.endsWith('webp')?o.img:['tennis','ocean','car','bath'].includes(o.img)?o.img+'.svg':'v'+(all.indexOf(o)%10)+'.svg';
+ if(!o.video)return '<img class="thumb" alt="" src="'+img+'">';
+ const time=o.seconds?'<small>'+Math.floor(o.seconds/60)+':'+String(o.seconds%60).padStart(2,'0')+'</small>':'';
+ return '<button class="thumb playable" aria-label="播放 '+esc(o.t)+'"><img loading="lazy" alt="" data-fallback="'+img+'" src="'+esc(o.cover||img)+'"><span>'+playMark+'</span>'+time+'</button>';
+}
+$('items').addEventListener('error',e=>{
+ const img=e.target;
+ if(img.dataset?.fallback){const src=img.dataset.fallback;delete img.dataset.fallback;img.src=src}
+},true);
+function stopVideo(){
+ const v=$('movie');
+ if(v){v.onerror=null;v.pause();v.removeAttribute('src');v.load()}
+ $('tweet')?.remove();
+}
+$('modal').addEventListener('close',()=>{if(!$('modal').open)stopVideo()});
+function startVideo(o){
+ const box=$('screen'),v=$('movie'),notice=$('playnotice');
+ const x=/^x\d+$/.test(o.id);
+ const alt=$('alternate');
+ function embed(){
+  stopVideo();
+  box.innerHTML='<iframe id="tweet" title="X 原帖播放器" allowfullscreen allow="autoplay; fullscreen; picture-in-picture" src="https://platform.twitter.com/embed/Tweet.html?dnt=true&amp;lang=zh-cn&amp;id='+o.id.slice(1)+'"></iframe>';
+  notice.textContent='请点击原帖里的播放键。如果没有显示，请打开原帖。';
+  alt.textContent='重试视频';alt.onclick=()=>detail(o);
+ }
+ if(x){alt.hidden=false;alt.onclick=embed}
+ function unavailable(){
+  if(!v.isConnected)return;
+  if(x){embed();return}
+  notice.textContent='视频暂时无法载入，请重试或访问作品来源。';
+  alt.hidden=false;alt.textContent='重试视频';alt.onclick=()=>detail(o);
+ }
+ v.onerror=unavailable;
+ v.onplaying=()=>{notice.textContent=o.clip||''};
+ v.onwaiting=()=>{notice.textContent='正在缓冲…'};
+ v.src=o.video;
+ const result=v.play();
+ if(result)result.catch(e=>{
+  if(!v.isConnected||!v.hasAttribute('src')||e.name==='AbortError')return;
+  if(e.name==='NotAllowedError')notice.textContent='浏览器暂停了自动播放，请点击视频内的播放键。';
+  else unavailable()
+ });
+}
+function player(o){
+ if(!o.video)return '';
+ const via=o.s==='社区索引'?'打开 X 原帖':o.s==='本站实验'?'高清原片':'作品来源';
+ const target=o.s==='本站实验'?o.links[0][1]:o.url;
+ return '<div class="mediahead"><b>'+esc(o.a)+'</b>'+link(target,via)+'<button hidden id="alternate">原帖播放器</button></div><div id="screen"><video id="movie" controls playsinline preload="none" aria-label="'+esc(o.t)+'"></video></div><div id="playnotice" role="status">正在加载视频…</div>';
+}
 function base(){return tab==2?all.filter(x=>saved.has(x.id)):data[tab]}
-function reset(t=tab){tab=t;cat='全部';page=1;$('q').value='';$('source').innerHTML='<option value="">全部来源</option>'+[...new Set(base().map(x=>x.s))].map(s=>'<option>'+s+'</option>').join('');$('q').placeholder=['搜索范例、作者或关键词','搜索文档、文章或作者','搜索收藏'][tab];document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===t));$('heading').textContent=['范例清单','资料索引','我的收藏'][t];render()}
+let videoOnly=false;
+function reset(t=tab){videoOnly=false;tab=t;cat='全部';page=1;$('q').value='';$('source').innerHTML='<option value="">全部来源</option>'+[...new Set(base().map(x=>x.s))].map(s=>'<option>'+s+'</option>').join('');$('q').placeholder=['搜索范例、作者或关键词','搜索文档、文章或作者','搜索收藏'][tab];document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===t));$('heading').textContent=['范例清单','资料索引','我的收藏'][t];render()}
 function render(){
  const arr=base(),cats=[...new Set(arr.map(x=>x.c))];if(tab===0)cats.sort((a,b)=>tags.indexOf(a)-tags.indexOf(b));
  $('fav').textContent=saved.size||'';$('chips').innerHTML=['全部',...cats].map(c=>'<button class="'+(cat==c?'on':'')+'" aria-pressed="'+(c==cat)+'" data-cat="'+c+'">'+c+'</button>').join('');
  const query=$('q').value.trim().toLowerCase().split(/\s+/),source=$('source').value;
- found=arr.filter(x=>(cat=='全部'||x.c==cat)&&(!source||source==x.s)&&query.every(k=>[x.t,x.d,x.a,x.s,x.c,x.n,x.en].join(' ').toLowerCase().includes(k)));
+ const matches=arr.filter(x=>(cat=='全部'||x.c==cat)&&(!source||source==x.s)&&query.every(k=>[x.t,x.d,x.a,x.s,x.c,x.n,x.en].join(' ').toLowerCase().includes(k)));
+ const filter=$('videoOnly');
+ filter.hidden=tab===1;
+ filter.setAttribute('aria-pressed',String(videoOnly));
+ filter.innerHTML=playMark+' 只看视频 · '+matches.filter(o=>o.video).length;
+ found=videoOnly?matches.filter(o=>o.video):matches;
  const pages=Math.ceil(found.length/limit);page=Math.max(1,Math.min(page,pages));$('total').textContent=found.length;
  $('items').className=grid?'grid':'';$('grid').classList.toggle('on',grid);$('list').classList.toggle('on',!grid);
  $('items').innerHTML=!found.length?'<div class="empty">'+(tab==2&&!arr.length?'还没有收藏，点击条目旁的书签即可保存。':'没有找到匹配的条目。')+'<br><button id="again">'+(tab===2&&!arr.length?'浏览范例':'清除筛选')+'</button></div>':(grid?'':'<div class="row thead"><span>'+(tab==1?'资料':'作品')+'与简介</span><span>分类</span><span>作者 / 机构</span><span>来源</span><span>收藏</span></div>')+found.slice((page-1)*limit,page*limit).map(o=>'<article class="row" data-id="'+o.id+'"><div class="intro">'+thumb(o)+'<div class="desc"><button class="name" title="'+esc(o.t)+'">'+esc(o.t)+'</button><p>'+esc(o.d)+'</p></div></div><div>'+badge(o.c)+'</div><span class="author" title="'+esc(o.a)+'">'+esc(o.a)+'</span>'+src(o.early?"发布前帖":o.s)+'<button class="save '+(saved.has(o.id)?'saved':'')+'" aria-pressed="'+saved.has(o.id)+'" aria-label="收藏 '+esc(o.t)+'">'+icon('save')+'</button></article>').join('');
@@ -40,18 +96,20 @@ function render(){
 }
 function toast(s){$('toast').textContent=s;$('toast').style.display='block';clearTimeout(timer);timer=setTimeout(()=>$('toast').style.display='none',1850)}
 function save(o){if(saved.has(o.id))saved.delete(o.id);else saved.add(o.id);try{localStorage.setItem('atlasSaved',JSON.stringify([...saved]))}catch{toast('浏览器限制存储，收藏仅在本次有效')}render()}
-function modal(html){$('details').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
+function modal(html){stopVideo();$('modal').classList.remove('cinema');$('details').innerHTML=html;if(!$('modal').open)$('modal').showModal();$('modal').scrollTop=0}
 function detail(o){
  const x=o.s=='社区索引',isref=data[1].includes(o);
- modal('<div class="meta">'+badge(o.c)+src(o.s)+'</div><h2>'+esc(o.t)+'</h2><div class="meta">'+esc(o.a)+'　'+o.date+'</div><p>'+esc(o.d)+'</p>'+(o.n?'<p class="note">'+esc(o.n)+'</p>':'')+(x?'<p>'+(o.early?'此帖早于正式发布，可能涉及抢先体验，具体版本待核实。':'')+'依据 Flowith 索引整理，未经独立复现。原帖可能需要登录 X。</p>':'')+'<div class="btns">'+link(o.url,x?'查看原帖':isref?'阅读资料':o.s=='官方演示'?'官方演示':o.url.includes('github.com')?'查看仓库':'打开作品')+o.links.map(l=>link(l[1],l[0])).join('')+'<button id="dialogsave">'+(saved.has(o.id)?'取消收藏':'加入收藏')+'</button></div>');
- $('dialogsave').onclick=()=>{save(o);detail(o)}
+ modal(player(o)+'<div class="meta">'+badge(o.c)+src(o.s)+'</div><h2>'+esc(o.t)+'</h2><div class="meta">'+esc(o.a)+'　'+o.date+'</div><p>'+esc(o.d)+'</p>'+(o.n?'<p class="note">'+esc(o.n)+'</p>':'')+(x?'<p>'+(o.early?'此帖早于正式发布，可能涉及抢先体验，具体版本待核实。':'')+'依据 Flowith 索引整理，未经独立复现。原帖可能需要登录 X。</p>':'')+'<div class="btns">'+link(o.url,x?'查看原帖':isref?'阅读资料':o.s=='官方演示'?'官方演示':o.url.includes('github.com')?'查看仓库':'打开作品')+o.links.map(l=>link(l[1],l[0])).join('')+'<button id="dialogsave">'+(saved.has(o.id)?'取消收藏':'加入收藏')+'</button></div>');
+ if(o.video){$('modal').classList.add('cinema');startVideo(o)}
+ $('dialogsave').onclick=()=>{save(o);$('dialogsave').textContent=saved.has(o.id)?'取消收藏':'加入收藏'}
 }
-function about(){modal('<h2>关于这份清单</h2><p>资料截于 2026 年 12 月 12 日。GPT-6.3 Astra 的 API 标识为 <b>gpt-6.3-astra</b>。多媒体项目可能借助代码、绘图、渲染或编辑工具完成。模型页列出的直接输出为文本。</p><p><b>官方演示</b> 来自 OpenAI 发布页，按任务拆分。<b>作者项目</b> 根据项目页或仓库作者声明归类。<b>本站实验</b> 是 zhanglunet 的五部作品，模型版本未独立核验。</p><p><b>社区索引</b> 依据 '+link('https://github.com/flowith-ai/awesome-gpt-6.3-astra','Flowith 开放数据（CC0）')+' 中的原帖摘录筛选，排除标记待审、链接损坏和未提及 6.3 的记录。部分标题沿用原文。以帖子计数，同一作品可能有多个帖子。未逐项验证模型或复现结果。</p><p>资料索引包含官方文档、独立评测、项目合集与工具。封面为分类插画及本站视频截帧。收藏保存在当前浏览器。导出包含当前筛选的所有页。</p><div class="btns">'+link('https://developers.openai.com/api/docs/models/gpt-6.3-astra','模型文档')+link('https://github.com/zhanglunet/gpt-6-3-playground','实验仓库')+'</div>')}
+function about(){modal('<h2>关于这份清单</h2><p>资料截于 2026 年 12 月 12 日。GPT-6.3 Astra 的 API 标识为 <b>gpt-6.3-astra</b>。多媒体项目可能借助代码、绘图、渲染或编辑工具完成。模型页列出的直接输出为文本。</p><p><b>官方演示</b> 来自 OpenAI 发布页，按任务拆分。<b>作者项目</b> 根据项目页或仓库作者声明归类。<b>本站实验</b> 是 zhanglunet 的五部作品，模型版本未独立核验。</p><p><b>社区索引</b> 依据 '+link('https://github.com/flowith-ai/awesome-gpt-6.3-astra','Flowith 开放数据（CC0）')+' 中的原帖摘录筛选，排除标记待审、链接损坏和未提及 6.3 的记录。部分标题沿用原文。以帖子计数，同一作品可能有多个帖子。未逐项验证模型或复现结果。</p><p>资料索引包含官方文档、独立评测、项目合集与工具。社区视频与封面由原平台提供，版权归原作者。播放受来源平台和网络可用性影响。其余封面包含分类插画及本站视频截帧。收藏保存在当前浏览器。导出包含当前筛选的所有页。</p><div class="btns">'+link('https://developers.openai.com/api/docs/models/gpt-6.3-astra','模型文档')+link('https://github.com/zhanglunet/gpt-6-3-playground','实验仓库')+'</div>')}
 $('close').onclick=()=>$('modal').close();$('modal').onclick=e=>{if(e.target===$('modal')){let r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}};
 $('about').onclick=$('method').onclick=about;
 function start(d){
  data=d;all=data.flat();$('stats').innerHTML='<span><b>'+data[0].length+'</b> 条范例</span><i></i><span><b>'+data[1].length+'</b> 份资料</span><i></i><span><b>'+tags.length+'</b> 个领域</span>';
  document.querySelector('nav').onclick=e=>{if(e.target.closest('button'))reset(+e.target.closest('button').dataset.tab)};
+ $('videoOnly').onclick=()=>{videoOnly=!videoOnly;page=1;render()};
  $('q').oninput=$('source').onchange=()=>{page=1;render()};
  $('chips').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;page=1;render()}};
  $('grid').onclick=()=>{grid=true;render()};$('list').onclick=()=>{grid=false;render()};

@@ -20,6 +20,7 @@
 
 | 成片 MP4 | 时长 | 画面 | 制作记录 |
 | --- | --- | --- | --- |
+| [006 圆明园 · 上下天光](video/006-shangxia/release/lake.mp4?raw=true) | 10 秒 | Blender 三维漫游 | [建模与试拍](video/006-shangxia/PROCESS.md) · [4K 静帧](video/006-shangxia/release/plate.png) |
 | [005 圆明园 · 后湖的石阶](video/005-yuanmingyuan/release/garden.mp4?raw=true) | 97 秒 | 清宫画册、照片与 AI 复原 | [四十景图录](video/005-yuanmingyuan/ATLAS.md) · [年代与位置](video/005-yuanmingyuan/HISTORY.md) |
 | [004 牛津大学 · 屋顶与街道](video/004-oxford/release/oxford.mp4?raw=true) | 34 秒 | 竖屏实拍 | [五段素材来源](video/004-oxford/sources.md) · [分镜与配乐](video/004-oxford/README.md) |
 | [003 耒阳 · 通往附小的小路](video/003-leiyang/release/leiyang.mp4?raw=true) | 52 秒 | 地图与 AI 情景推想 | [今昔地图与校址考证](video/003-leiyang/README.md) |
@@ -27,6 +28,14 @@
 | [001 小球弹跳](video/001-bounce/bounce.mp4?raw=true) | 6 秒 | 无声动画 | [提示词与逐帧检查](video/README.md#提示词) |
 
 [查看全部预览、分辨率、帧率和剪辑脚本](video/README.md)。如果浏览器无法直接播放，请下载 MP4 后观看。
+
+## 圆明园 · 上下天光
+
+[10 秒漫游](video/006-shangxia/release/lake.mp4?raw=true) · [下载 Blender 工程](video/006-shangxia/lake.blend?raw=true) · [机位路线](video/006-shangxia/release/plan.jpg) · [复现步骤](video/006-shangxia/)
+
+从乾隆九年画册第八景取形，搭建主楼、曲桥与两座水亭。下面是三维模型的首帧，点击观看连续镜头。
+
+[![上下天光三维漫游](video/006-shangxia/release/cover.jpg)](video/006-shangxia/release/lake.mp4?raw=true)
 
 ## 圆明园 · 后湖的石阶
 

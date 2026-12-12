@@ -44,7 +44,33 @@
 
 我的短片用了三幅 AI 静帧，配合古画、照片、地图和镜头推拉。可以直接拖到 **第 64 秒**，看伊兰泰笔下的谐奇趣南面，再看奥尔末拍下的废墟。试着在两幅画面里找同一扇拱门。你能认出多少原来的轮廓？
 
-看完这两条，再换两个关键词。一个考验 AI 能不能听出球路，另一个，你也可以参加。
+## 我也用 Blender 拍了 10 秒，第一版就穿帮了
+
+看过社区的作品，我决定把那张《上下天光》拆开来做。楼、亭子、栏杆和台阶各自有了位置。我请 AI 在云端写 Python 脚本，让 Blender 里的摄影机从湖面右侧慢慢靠向主楼。
+
+第一版镜头推近，白栏杆底下竟然钻出了一排瓦。
+
+![第一次试拍，底层屋檐穿过二层露台](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/tests/v1-end.png)
+
+*第一轮试拍。看二层白栏下沿，两头翘起的黑色屋檐挡住了露台。*
+
+原来，建楼的程序每搭完一层，就自动盖上一个屋顶。可古画里的楼下层宽、上层窄，空出来的一圈正好让人走到栏杆边。我把下层多出来的屋顶拿掉，又沿着桥从头检查了一遍，把拐弯处没接上的几截栏杆补齐。
+
+![上下天光三维样片首帧，左侧长亭，右侧方亭](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/cover.jpg)
+
+*修改后的 Blender 画面。两座亭子按照画中轮廓分别建模。树冠、瓦色和山形做了简化，秋色是我为这条短片选的。*
+
+[观看 10 秒样片《上下天光》](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/release/lake.mp4) · [查看工程与试拍记录](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia)
+
+再看一遍，试试只盯着右边的亭子。开头它和主楼一起出现在画面里。摄影机向左前方移动，亭子很快就滑出了右边框，远山却只挪了一点。下面是摄影机实际走过的路线。
+
+![从湖面向主楼靠近的摄影机路线](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/plan.jpg)
+
+*红线是摄影机路线。俯视图取自三维模型，只画了这次拍摄用到的局部。*
+
+这次全程在云端完成，没用独立显卡。10 秒钟，Blender 实际画了 **240 帧**，每帧 960 × 540。把日志里每帧的用时加起来，光是渲染这 10 秒就用了约 4 分 54 秒。另存的一张 [4K 静帧](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/plate.png)单独渲染了约 34 秒。画面还保留着几何棱角。至于桥到底多长、亭子有几面，仍然得回到史料里去找。
+
+这条新样片收在上面的项目仓库里。回到范例库，还有两个挺有趣的实验，一个可以闭上眼睛听，另一个适合和朋友比一局。
 
 ## 搜“网球”，听一听球拍碰到球的瞬间
 
@@ -78,7 +104,7 @@ Astra 把击球声与画面里的球员动作、球的位置对应起来，估�
 
 这 406 条里，有 7 条官方演示、13 条作者项目、5 条本站实验，另外 381 条来自 [Flowith 的开放社区索引](https://github.com/flowith-ai/awesome-gpt-6.3-astra)。社区部分按帖子计数，同一件作品可能出现多次。我没有逐一复现，也无法独立核实每条作品使用的模型版本。部分外部视频需要登录原平台，或者会受网络环境影响。
 
-## 如果再拍一次圆明园
+## 还有一幅画，我想等一等
 
 我想把镜头固定在后湖对岸，连续放三幅画面。第一幅是 1744 年画里的楼阁和曲桥，第二幅尝试表现改建后的湖岸，第三幅回到 2013 年照片里的石阶。
 

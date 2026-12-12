@@ -3,6 +3,7 @@ import hashlib
 import json
 import sys
 from pathlib import Path
+from urllib.parse import quote
 from urllib.request import Request, urlopen
 from concurrent.futures import ThreadPoolExecutor
 
@@ -17,13 +18,32 @@ for item in records:
 for name in ["app.js","style.css","index.html","mark.svg","tennis.svg","bath.svg","ocean.svg","car.svg"] + [f"v{i}.svg" for i in range(10)]:
     assert (root / name).is_file(), name
 print(f"{len(examples)} examples, {len(references)} references")
+assets = []
+for path in root.rglob("*"):
+    if path.is_symlink():
+        raise ValueError(f"Unexpected symlink in public directory: {path}")
+    if path.is_file():
+        assets.append(path.relative_to(root).as_posix())
+
 if len(sys.argv) == 2:
     origin = sys.argv[1].rstrip("/")
-    def verify(path):
-        url = origin + "/" + ("" if path.name == "index.html" else path.name)
-        with urlopen(Request(url, headers={"User-Agent": "AstraAtlasVerifier/1.0 (https://github.com/zhanglunet/gpt-6-3-playground)"}), timeout=20) as response:
+
+    def verify(relative):
+        # Pages canonicalizes /index.html to / and /path/page.html to /path/page.
+        public_path = relative
+        if relative == "index.html" or relative.endswith("/index.html"):
+            public_path = relative.removesuffix("index.html")
+        elif relative.endswith(".html"):
+            public_path = relative.removesuffix(".html")
+        url = origin + "/" + quote(public_path)
+        request = Request(url, headers={
+            "User-Agent": "AstraAtlasVerifier/1.0 (https://github.com/zhanglunet/gpt-6-3-playground)"
+        })
+        with urlopen(request, timeout=20) as response:
             assert response.status == 200 and response.url == url, url
-            assert hashlib.sha256(path.read_bytes()).digest() == hashlib.sha256(response.read()).digest(), url
-        return path.name
+            expected = hashlib.sha256((root / relative).read_bytes()).digest()
+            assert hashlib.sha256(response.read()).digest() == expected, url
+        return relative
+
     with ThreadPoolExecutor(4) as workers:
-        print(len(list(workers.map(verify, root.glob("*")))), "public assets verified")
+        print(len(list(workers.map(verify, assets))), "public assets verified")

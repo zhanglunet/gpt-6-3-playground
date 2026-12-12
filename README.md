@@ -8,6 +8,12 @@
 
 按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
 
+### 网站自动部署
+
+[查看部署记录](https://github.com/zhanglunet/gpt-6-3-playground/actions/workflows/astra-pages.yml) · [首次授权与故障排查](sites/astra-atlas/README.md#自动部署) · [工作流配置](.github/workflows/astra-pages.yml)
+
+在 [public/](sites/astra-atlas/public/) 修改网页、图片或数据后推送到 `main`。GitHub Actions 会检查源码，用仓库中配置的 Cloudflare 凭据发布到 Pages，再逐个比对线上文件。首次启用需设置两项 Actions Secrets。只改 README 或视频目录不会触发发布。
+
 ## 视频作品
 
 | 成片 MP4 | 时长 | 画面 | 制作记录 |

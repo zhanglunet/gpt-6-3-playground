@@ -1,0 +1,418 @@
+--- a/build.py
++++ b/build.py
+@@ -35,18 +34,0 @@
+-# Camera preview when the .blend is opened interactively.
+-for screen in b.data.screens:
+-    for area in screen.areas:
+-        if area.type == "VIEW_3D":
+-            v = area.spaces.active
+-            v.region_3d.view_perspective = "CAMERA"
+-            v.region_3d.view_camera_zoom = 9
+-            v.overlay.show_overlays = False
+-            v.shading.color_type = "MATERIAL"
+-            v.shading.light = "STUDIO"
+-            v.clip_end = 750
+-stage.scene["source"] = "1744 album • view 08 • pictorial reconstruction, not a survey"
+-stage.scene["notes"] = (
+-    "Camera from V2. Cycles + OpenImageDenoise. Use 4.3 with OIDN. External sound mixed after rendering."
+-)
+-stage.scene["repository"] = (
+-    "https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia/v3"
+-)
+--- a/canopy.py
++++ b/canopy.py
+@@ -18,3 +18,3 @@
+-        "canopy": ["43552b", "587330", "78823b", "939d3b"],
+-        "willow": ["576524", "76842e", "8e9a39", "a8b54b"],
+-        "pine": ["304423", "3d5a2b", "536831", "6a7538"],
++        "canopy": ["405723", "546824", "6c7a2e", "88993b"],
++        "willow": ["616e1d", "818c28", "9ba637", "aaba46"],
++        "pine": ["152f1a", "254529", "395937", "486539"],
+@@ -42 +42 @@
+-                mix.outputs[0], 710, -130, (4, 212), 0.59, (0.39, 0.48, 0.56, 1)
++                mix.outputs[0], 710, -130, (5, 150), 0.69, (0.51, 0.60, 0.64, 1)
+@@ -54 +53,0 @@
+-    swings = []
+@@ -129 +127,0 @@
+-            start = len(sprays.verts)
+@@ -143 +140,0 @@
+-            swings.append((start, len(sprays.verts), tuple(p), length, phase))
+@@ -210,31 +207,4 @@
+-    crown = sprays.object(name + " / leaves", None)
+-    if is_willow:
+-        # Only the flexible ends move. The same field is applied to whips and their blades.
+-        import numpy as np
+-
+-        crown.shape_key_add(name="Rest")
+-        base = np.array(sprays.verts, dtype="f")
+-        for k in range(2):
+-            key = crown.shape_key_add(name="Wind " + str(k + 1), from_mix=False)
+-            key.slider_min = -1
+-            new = base.copy()
+-            for lo, hi, root, length, phase in swings:
+-                u = np.clip((root[2] - base[lo:hi, 2]) / length, 0, 1)
+-                angle = (
+-                    root[0] * 0.54
+-                    + root[1] * 0.25
+-                    + phase * 0.23
+-                    + k * pi / 2
+-                    - u * 0.82
+-                )
+-                amount = length * 0.049 * u**1.65 * np.sin(angle)
+-                new[lo:hi, 0] += amount
+-                new[lo:hi, 1] += 0.316 * amount
+-                new[lo:hi, 2] += 0.061 * amount
+-            key.data.foreach_set("co", new.ravel())
+-            for f in range(-15, 261, 6):
+-                key.value = 0.67 * sin(f * 0.055 + k * pi / 2) + 0.23 * sin(
+-                    f * 0.094 + k
+-                )
+-                key.keyframe_insert(data_path="value", frame=f)
+-    return [trunk.object(name + " / bark", None), crown]
++    return [
++        trunk.object(name + " / bark", None),
++        sprays.object(name + " / leaves", None),
++    ]
+@@ -278,4 +248,4 @@
+-        (29.38, 4.11, 11.2, "willow"),
+-        (-37, 2.9, 10.2, "canopy"),
+-        (-11.73, 2.41, 6.28, "blossom"),
+-        (15.1, 2.67, 5.48, "blossom"),
++        (29, 4.95, 12.2, "willow"),
++        (-37, 2.9, 11.5, "willow"),
++        (-10.9, 4.35, 5.45, "blossom"),
++        (14.7, 4.38, 4.29, "blossom"),
+@@ -283,2 +253,2 @@
+-        (12.66, 7.68, 13.24, "pine"),
+-        (-17.3, 12.71, 14.4, "pine"),
++        (10.86, 6.37, 15.8, "pine"),
++        (-14.97, 10.65, 14, "pine"),
+@@ -286 +256 @@
+-        (21.5, 7.92, 16.06, "canopy"),
++        (18.4, 7.82, 14.38, "canopy"),
+@@ -294,19 +264 @@
+-        tree(
+-            x,
+-            y,
+-            h,
+-            kind,
+-            aspect=(1.11 if x > 0 else 0.88) if kind == "willow" else 0.96,
+-        )
+-    # Cover the left cove as the lens opens out at the start.
+-    plant_state = rand.getstate()
+-    for X, Y, height in [
+-        (-46, 1, 10),
+-        (-51, -7, 13),
+-        (-55, -8, 14),
+-        (-57, 4, 13),
+-        (-47, 7, 9),
+-        (-53, 13, 17),
+-    ]:
+-        tree(X, Y, height, "canopy" if Y < 8 else "pine")
+-    rand.setstate(plant_state)
++        tree(x, y, h, kind)
+@@ -326,12 +278 @@
+-    # Undulating ribbons of scrub keep the earth mounds from reading as bare planes.
+-    for i in range(197):
+-        x = R(-56, 54)
+-        y = R(9, 38)
+-        if abs(x) < 8 and y < 20:
+-            continue
+-        tree(x, y, R(1.27, 4.85), "brush", far=True, aspect=1.4)
+-    for i in range(120):
+-        x = R(-82, 67)
+-        y = R(31, 63)
+-        tree(x, y, R(3, 11), "canopy" if i % 2 else "pine", far=True, aspect=1.51)
+-    for i in range(98):
++    for i in range(76):
+@@ -345,19 +286 @@
+-    for x in [
+-        -46,
+-        -43,
+-        -40,
+-        -37,
+-        -35,
+-        -31,
+-        -28,
+-        -25,
+-        -20,
+-        -15,
+-        12,
+-        18,
+-        19,
+-        25,
+-        27,
+-        39,
+-        41,
+-    ]:
++    for x in [-42, -25, -20, -15, 12, 18, 19, 27, 41]:
+--- a/garden_hall.py
++++ b/garden_hall.py
+@@ -9 +9 @@
+-def rail(B, start, end, z, kind="bridge", cap=True, skip_first=False, skip_last=False):
++def rail(B, start, end, z, kind="bridge", cap=True):
+@@ -32,6 +32,2 @@
+-        if skip_last and i == n:
+-            break
+-        skip = i == 0 and skip_first
+-        if not skip:
+-            B.beam(p, p + up * 0.937, w, m)
+-        if pale and not skip:
++        B.beam(p, p + up * 0.937, w, m)
++        if pale:
+@@ -51 +47 @@
+-        elif cap and not skip:
++        elif cap:
+@@ -286,25 +282 @@
+-        B.box(x, y + 1.94, base + 0.841, 2.48, 0.598, 0.134, "wood")
+-        B.box(x, y + 1.94, base + 0.903, 2.55, 0.613, 0.044, "lightwood")
+-        # Silhouettes of a stand with a pair of simple ceramic vessels.
+-        for pos in (-0.76, 0.76):
+-            B.lathe(
+-                x + pos,
+-                y + 1.97,
+-                base + 0.92,
+-                [
+-                    (0, 0.11),
+-                    (0.075, 0.14),
+-                    (0.27, 0.185),
+-                    (0.4, 0.074),
+-                    (0.49, 0.069),
+-                    (0.52, 0.091),
+-                ],
+-                "porcelain",
+-                14,
+-            )
+-        B.box(x, y + 2.761, base + 2.02, 1.31, 0.05, 2.84, "rust")
+-        B.box(x, y + 2.693, base + 2.02, 1.137, 0.04, 2.612, "silk")
+-        for jj in range(-5, 6):
+-            B.box(
+-                x + jj * 0.098, y + 2.654, base + 2.028, 0.009, 0.027, 2.40, "lightwood"
+-            )
++        B.box(x, y + 1.94, base + 0.841, 2.48, 0.598, 0.134, "black")
+@@ -322,16 +293,0 @@
+-        # Diffuse spill through the side screens, with no visible luminaire.
+-        import bpy
+-        from stage import group
+-
+-        lamp = bpy.data.lights.new("Screen bounce", "AREA")
+-        lamp.shape = "RECTANGLE"
+-        lamp.size = 3.28
+-        lamp.size_y = 2.55
+-        lamp.energy = 114
+-        lamp.color = (1, 0.851, 0.65)
+-        ob = bpy.data.objects.new("Reflected window light", lamp)
+-        group(coll).objects.link(ob)
+-        ob.location = (1.35, 0.9, 4.05)
+-        ob.rotation_euler = (
+-            (V((0, 4.0, 2.4)) - ob.location).to_track_quat("-Z", "Y").to_euler()
+-        )
+@@ -364,9 +320 @@
+-        rail(
+-            B,
+-            (k * 7.892, -3.265),
+-            (k * 7.892, 7.145),
+-            5.932,
+-            "pale",
+-            skip_first=True,
+-            skip_last=True,
+-        )
++        rail(B, (k * 7.892, -3.265), (k * 7.892, 7.145), 5.932, "pale")
+@@ -391,2 +339 @@
+-        B.box(0, -5.472 - 0.39 * j, h + 0.015, 2.51, 0.392, 0.03, "rust")
+-        B.box(0, -5.674 - 0.39 * j, h - 0.059, 2.51, 0.018, 0.151, "rust")
++        B.box(0, -5.48 - 0.39 * j, h - 0.012, 2.55, 0.39, 0.028, "rust")
+@@ -409,41 +355,0 @@
+-    for k in (-1, 1):
+-        B.lathe(
+-            k * 1.688,
+-            -8.883,
+-            0.337,
+-            [
+-                (0, 0.118),
+-                (0.09, 0.131),
+-                (0.12, 0.088),
+-                (0.415, 0.088),
+-                (0.435, 0.101),
+-                (0.516, 0.075),
+-                (0.583, 0.028),
+-            ],
+-            "step",
+-            10,
+-        )
+-        B.beam(
+-            (k * 1.679, -8.959, 0.716),
+-            (k * 1.679, -8.01, 0.716),
+-            0.115,
+-            "lightwood",
+-            0.109,
+-        )
+-        B.beam(
+-            (k * 1.659, -8.06, 0.733), (k * 1.619, -5.15, 1.712), 0.109, "red", 0.119
+-        )
+-        for j in range(5):
+-            yy = -8.057 + j * 0.693
+-            zz = 0.458 + j * 0.229
+-            B.beam((k * 1.659, yy, zz - 0.09), (k * 1.659, yy, zz + 0.34), 0.088, "red")
+-        for j in range(7):
+-            B.box(
+-                k * 1.218,
+-                -5.473 - 0.39 * j,
+-                1.264 - j * 0.149,
+-                0.036,
+-                0.403,
+-                0.01,
+-                "lightwood",
+-            )
+@@ -451,67 +356,0 @@
+-    shrubs = Batch(False)
+-    from random import Random
+-
+-    r = Random(24)
+-    for col in [-5.67, -3.51, 3.51, 5.67]:
+-        y = -4.31
+-        z = 1.238
+-        B = Batch()
+-        B.lathe(
+-            col,
+-            y,
+-            z,
+-            [
+-                (0, 0.354),
+-                (0.098, 0.416),
+-                (0.17, 0.34),
+-                (0.419, 0.31),
+-                (0.53, 0.405),
+-                (0.591, 0.441),
+-            ],
+-            "base",
+-        )
+-        B.lathe(
+-            col,
+-            y,
+-            z + 0.588,
+-            [
+-                (0, 0.26),
+-                (0.38, 0.492),
+-                (0.426, 0.485),
+-                (0.44, 0.514),
+-                (0.48, 0.514),
+-                (0.485, 0.439),
+-            ],
+-            "porcelain",
+-            24,
+-        )
+-        B.lathe(col, y, z + 0.99, [(0, 0.481), (0.022, 0.494)], "gold", 24)
+-
+-        def planter(x0, y0, base):
+-            for i in range(19):
+-                t = 2.399 * i
+-                sx = x0 + cos(t) * r.uniform(0.08, 0.44)
+-                sy = y0 + sin(t) * r.uniform(0.08, 0.45)
+-                h = base + r.uniform(0.16, 0.59)
+-                shrubs.tube(
+-                    [(x0, y0, base), (sx, sy, h)], 0.009, "green", 4, False, False
+-                )
+-                for u in range(24):
+-                    a = 2.4 * u
+-                    c = V(
+-                        (
+-                            sx + r.uniform(-0.128, 0.128),
+-                            sy + r.uniform(-0.128, 0.128),
+-                            h + r.uniform(-0.16, 0.06),
+-                        )
+-                    )
+-                    v = V((cos(a), sin(a), 0.48)) * r.uniform(0.057, 0.183)
+-                    d = V((-sin(a), cos(a), -0.16)) * 0.053
+-                    shrubs.quad(
+-                        [c, c + v * 0.49 + d, c + v, c + v * 0.49 - d],
+-                        r.choice(["green", "garden", "garden", "garden2"]),
+-                    )
+-
+-        planter(col, y, z + 1.07)
+-        B.object("Potted plant • " + str(col), coll)
+-    shrubs.object("Potted evergreens", coll)
+@@ -604,8 +443 @@
+-            rail(
+-                B,
+-                A,
+-                C,
+-                1.235,
+-                skip_first=j > 0 or abs(p.x) == 8.01,
+-                skip_last=abs(q.x) == 8.01,
+-            )
++            rail(B, A, C, 1.235)
+--- a/stage.py
++++ b/stage.py
+@@ -76 +76 @@
+-        self, shader, x, y, dist=(5, 122), density=0.67, color=(0.47, 0.594, 0.684, 1)
++        self, shader, x, y, dist=(5, 122), density=0.75, color=(0.68, 0.76, 0.85, 1)
+@@ -202 +202 @@
+-        strength=0.54,
++        strength=0.37,
+@@ -224,4 +223,0 @@
+-    surface("porcelain", "76918c", 0.22, 0.079)
+-    surface("silk", "b6a16b", 0.71, emit=0.185)
+-    surface("garden", "52652d", 0.68)
+-    surface("garden2", "778a32", 0.68)
+@@ -398 +394 @@
+-    bg.inputs[1].default_value = 1.91
++    bg.inputs[1].default_value = 1.35
+@@ -404,3 +400,3 @@
+-    sun.energy = 7.9
+-    sun.angle = math.radians(1.20)
+-    sun.color = (1, 0.79, 0.581)
++    sun.energy = 6.4
++    sun.angle = math.radians(1.55)
++    sun.color = (1, 0.784, 0.557)
+@@ -445 +441 @@
+-    c.samples = 32
++    c.samples = 16
+@@ -447,2 +443,2 @@
+-    c.adaptive_threshold = 0.058
+-    c.adaptive_min_samples = 14
++    c.adaptive_threshold = 0.08
++    c.adaptive_min_samples = 6
+@@ -466 +462 @@
+-    s.view_settings.exposure = -0.046
++    s.view_settings.exposure = 0.15
+@@ -473,2 +468,0 @@
+-    s.render.use_motion_blur = True
+-    s.render.motion_blur_shutter = 0.32
+--- a/terrain.py
++++ b/terrain.py
+@@ -58 +58 @@
+-    nx = 386
++    nx = 310
+@@ -74 +74 @@
+-        [(82, 19, "46583b"), (120, 30, "4f6055"), (162, 38, "788477")]
++        [(82, 25, "586755"), (120, 38, "4f6055"), (162, 45, "788477")]
+@@ -88 +88 @@
+-                    + 7.02 * cos(x * 0.036 + index)
++                    + 9.82 * cos(x * 0.036 + index)
+@@ -90,2 +90 @@
+-                    + t * 6.9
+-                    + 1.8 * noise.fractal(V((x * 0.13, y * 0.14, index + 0.8)), 1, 2, 3)
++                    + t * 8.81
+@@ -93 +92 @@
+-                k = B.point((x, y, H - 2.8 - 6 * exp(-(((j - 1) / 3.2) ** 2))))
++                k = B.point((x, y, H - 0.57))
+@@ -152,15 +150,0 @@
+-    state = r.getstate()
+-    for i in range(49):
+-        X = R(-58, -43)
+-        Y = coast(X) + R(-0.15, 3.55)
+-        scatter(
+-            rocks,
+-            "West bank",
+-            X,
+-            Y,
+-            ground(X, Y) - 0.37,
+-            R(0.8, 2.18),
+-            R(0.97, 1.64),
+-            R(0.71, 1.42),
+-        )
+-    r.setstate(state)
+@@ -257,2 +240,0 @@
+-    # An extra partial facade peeking through the east slope.
+-    court(19.1, 17.5, 8.41, 4.5, 7.69, "East court")

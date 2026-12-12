@@ -1,0 +1,5 @@
+# Python 3.11. The PyPI bpy build includes OIDN in Cycles.
+bpy==4.3.0
+numpy==1.26.4
+Pillow==11.3.0
+scipy==1.15.3

@@ -1,0 +1,228 @@
+{
+  "blender": "4.3.0",
+  "objects": 1784,
+  "meshes": 78,
+  "unique_faces": 685464,
+  "instances_including_duplicates": 14525935,
+  "materials": 69,
+  "file_images": 23,
+  "packed": [
+    [
+      "autumn_field_puresky.hdr",
+      2048,
+      1024
+    ],
+    [
+      "bark_willow_02_Diffuse.jpg",
+      1024,
+      1024
+    ],
+    [
+      "bark_willow_02_Rough.jpg",
+      1024,
+      1024
+    ],
+    [
+      "bark_willow_02_nor_gl.jpg",
+      1024,
+      1024
+    ],
+    [
+      "fine_grained_wood_Diffuse.jpg",
+      1024,
+      1024
+    ],
+    [
+      "fine_grained_wood_Rough.jpg",
+      1024,
+      1024
+    ],
+    [
+      "fine_grained_wood_nor_gl.jpg",
+      1024,
+      1024
+    ],
+    [
+      "granite_tile_Diffuse.jpg",
+      1024,
+      1024
+    ],
+    [
+      "granite_tile_Rough.jpg",
+      1024,
+      1024
+    ],
+    [
+      "granite_tile_nor_gl.jpg",
+      1024,
+      1024
+    ],
+    [
+      "grass_ground_Diffuse.jpg",
+      1024,
+      1024
+    ],
+    [
+      "grass_ground_Rough.jpg",
+      1024,
+      1024
+    ],
+    [
+      "grass_ground_nor_gl.jpg",
+      1024,
+      1024
+    ],
+    [
+      "rock_moss_set_01_diff.png",
+      1024,
+      1024
+    ],
+    [
+      "rock_moss_set_01_nor_gl.png",
+      1024,
+      1024
+    ],
+    [
+      "rock_moss_set_01_rough.png",
+      1024,
+      1024
+    ],
+    [
+      "rock_moss_set_02_diff.png",
+      1024,
+      1024
+    ],
+    [
+      "rock_moss_set_02_nor_gl.png",
+      1024,
+      1024
+    ],
+    [
+      "rock_moss_set_02_rough.png",
+      1024,
+      1024
+    ],
+    [
+      "shrub_03_alpha.png",
+      1024,
+      1024
+    ],
+    [
+      "shrub_03_diff.png",
+      1024,
+      1024
+    ],
+    [
+      "shrub_03_nor_gl.png",
+      1024,
+      1024
+    ],
+    [
+      "shrub_03_rough.png",
+      1024,
+      1024
+    ]
+  ],
+  "engine": "CYCLES",
+  "denoise": "OPENIMAGEDENOISE",
+  "motion_blur": true,
+  "shutter": 0.3199999928474426,
+  "camera_positions_rotations_and_lenses_checked": 240,
+  "motion": [
+    {
+      "frame": 1,
+      "willow": [
+        0.056906,
+        0.87199
+      ],
+      "water": [
+        [
+          0.566544,
+          -0.729216,
+          0.0
+        ],
+        [
+          -0.08975,
+          -0.388915,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 60,
+      "willow": [
+        -0.243588,
+        -0.579517
+      ],
+      "water": [
+        [
+          -0.387339,
+          0.498555,
+          0.0
+        ],
+        [
+          0.061361,
+          0.265896,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 120,
+      "willow": [
+        -0.011924,
+        0.575996
+      ],
+      "water": [
+        [
+          -1.499219,
+          1.929688,
+          0.0
+        ],
+        [
+          0.2375,
+          1.029167,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 180,
+      "willow": [
+        -0.519596,
+        -0.781304
+      ],
+      "water": [
+        [
+          -2.612288,
+          3.362351,
+          0.0
+        ],
+        [
+          0.413828,
+          1.793254,
+          0.0
+        ]
+      ]
+    },
+    {
+      "frame": 240,
+      "willow": [
+        0.273687,
+        0.308919
+      ],
+      "water": [
+        [
+          -3.58392,
+          4.612966,
+          0.0
+        ],
+        [
+          0.56775,
+          2.460248,
+          0.0
+        ]
+      ]
+    }
+  ]
+}

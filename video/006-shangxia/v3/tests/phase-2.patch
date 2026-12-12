@@ -1,0 +1,159 @@
+--- a/build.py
++++ b/build.py
+@@ -35,18 +34,0 @@
+-# Camera preview when the .blend is opened interactively.
+-for screen in b.data.screens:
+-    for area in screen.areas:
+-        if area.type == "VIEW_3D":
+-            v = area.spaces.active
+-            v.region_3d.view_perspective = "CAMERA"
+-            v.region_3d.view_camera_zoom = 9
+-            v.overlay.show_overlays = False
+-            v.shading.color_type = "MATERIAL"
+-            v.shading.light = "STUDIO"
+-            v.clip_end = 750
+-stage.scene["source"] = "1744 album • view 08 • pictorial reconstruction, not a survey"
+-stage.scene["notes"] = (
+-    "Camera from V2. Cycles + OpenImageDenoise. Use 4.3 with OIDN. External sound mixed after rendering."
+-)
+-stage.scene["repository"] = (
+-    "https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia/v3"
+-)
+--- a/canopy.py
++++ b/canopy.py
+@@ -54 +53,0 @@
+-    swings = []
+@@ -129 +127,0 @@
+-            start = len(sprays.verts)
+@@ -143 +140,0 @@
+-            swings.append((start, len(sprays.verts), tuple(p), length, phase))
+@@ -210,31 +207,4 @@
+-    crown = sprays.object(name + " / leaves", None)
+-    if is_willow:
+-        # Only the flexible ends move. The same field is applied to whips and their blades.
+-        import numpy as np
+-
+-        crown.shape_key_add(name="Rest")
+-        base = np.array(sprays.verts, dtype="f")
+-        for k in range(2):
+-            key = crown.shape_key_add(name="Wind " + str(k + 1), from_mix=False)
+-            key.slider_min = -1
+-            new = base.copy()
+-            for lo, hi, root, length, phase in swings:
+-                u = np.clip((root[2] - base[lo:hi, 2]) / length, 0, 1)
+-                angle = (
+-                    root[0] * 0.54
+-                    + root[1] * 0.25
+-                    + phase * 0.23
+-                    + k * pi / 2
+-                    - u * 0.82
+-                )
+-                amount = length * 0.049 * u**1.65 * np.sin(angle)
+-                new[lo:hi, 0] += amount
+-                new[lo:hi, 1] += 0.316 * amount
+-                new[lo:hi, 2] += 0.061 * amount
+-            key.data.foreach_set("co", new.ravel())
+-            for f in range(-15, 261, 6):
+-                key.value = 0.67 * sin(f * 0.055 + k * pi / 2) + 0.23 * sin(
+-                    f * 0.094 + k
+-                )
+-                key.keyframe_insert(data_path="value", frame=f)
+-    return [trunk.object(name + " / bark", None), crown]
++    return [
++        trunk.object(name + " / bark", None),
++        sprays.object(name + " / leaves", None),
++    ]
+@@ -278 +248 @@
+-        (29.38, 4.11, 11.2, "willow"),
++        (29, 4.95, 12.2, "willow"),
+@@ -294,19 +264 @@
+-        tree(
+-            x,
+-            y,
+-            h,
+-            kind,
+-            aspect=(1.11 if x > 0 else 0.88) if kind == "willow" else 0.96,
+-        )
+-    # Cover the left cove as the lens opens out at the start.
+-    plant_state = rand.getstate()
+-    for X, Y, height in [
+-        (-46, 1, 10),
+-        (-51, -7, 13),
+-        (-55, -8, 14),
+-        (-57, 4, 13),
+-        (-47, 7, 9),
+-        (-53, 13, 17),
+-    ]:
+-        tree(X, Y, height, "canopy" if Y < 8 else "pine")
+-    rand.setstate(plant_state)
++        tree(x, y, h, kind, aspect=0.85 if kind == "willow" else 0.96)
+--- a/garden_hall.py
++++ b/garden_hall.py
+@@ -322,16 +321,0 @@
+-        # Diffuse spill through the side screens, with no visible luminaire.
+-        import bpy
+-        from stage import group
+-
+-        lamp = bpy.data.lights.new("Screen bounce", "AREA")
+-        lamp.shape = "RECTANGLE"
+-        lamp.size = 3.28
+-        lamp.size_y = 2.55
+-        lamp.energy = 114
+-        lamp.color = (1, 0.851, 0.65)
+-        ob = bpy.data.objects.new("Reflected window light", lamp)
+-        group(coll).objects.link(ob)
+-        ob.location = (1.35, 0.9, 4.05)
+-        ob.rotation_euler = (
+-            (V((0, 4.0, 2.4)) - ob.location).to_track_quat("-Z", "Y").to_euler()
+-        )
+@@ -391,2 +375 @@
+-        B.box(0, -5.472 - 0.39 * j, h + 0.015, 2.51, 0.392, 0.03, "rust")
+-        B.box(0, -5.674 - 0.39 * j, h - 0.059, 2.51, 0.018, 0.151, "rust")
++        B.box(0, -5.464 - 0.39 * j, h + 0.010, 2.51, 0.4, 0.022, "rust")
+--- a/stage.py
++++ b/stage.py
+@@ -76 +76 @@
+-        self, shader, x, y, dist=(5, 122), density=0.67, color=(0.47, 0.594, 0.684, 1)
++        self, shader, x, y, dist=(5, 122), density=0.75, color=(0.52, 0.69, 0.82, 1)
+@@ -405 +405 @@
+-    sun.angle = math.radians(1.20)
++    sun.angle = math.radians(1.55)
+@@ -445 +445 @@
+-    c.samples = 32
++    c.samples = 16
+@@ -447,2 +447,2 @@
+-    c.adaptive_threshold = 0.058
+-    c.adaptive_min_samples = 14
++    c.adaptive_threshold = 0.08
++    c.adaptive_min_samples = 6
+@@ -473,2 +472,0 @@
+-    s.render.use_motion_blur = True
+-    s.render.motion_blur_shutter = 0.32
+--- a/terrain.py
++++ b/terrain.py
+@@ -58 +58 @@
+-    nx = 386
++    nx = 310
+@@ -90,2 +90 @@
+-                    + t * 6.9
+-                    + 1.8 * noise.fractal(V((x * 0.13, y * 0.14, index + 0.8)), 1, 2, 3)
++                    + t * 7.4
+@@ -93 +92 @@
+-                k = B.point((x, y, H - 2.8 - 6 * exp(-(((j - 1) / 3.2) ** 2))))
++                k = B.point((x, y, H - 1.45))
+@@ -152,15 +150,0 @@
+-    state = r.getstate()
+-    for i in range(49):
+-        X = R(-58, -43)
+-        Y = coast(X) + R(-0.15, 3.55)
+-        scatter(
+-            rocks,
+-            "West bank",
+-            X,
+-            Y,
+-            ground(X, Y) - 0.37,
+-            R(0.8, 2.18),
+-            R(0.97, 1.64),
+-            R(0.71, 1.42),
+-        )
+-    r.setstate(state)

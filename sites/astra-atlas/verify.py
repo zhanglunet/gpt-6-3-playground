@@ -6,6 +6,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
+from urllib.error import HTTPError
 from concurrent.futures import ThreadPoolExecutor
 
 root = Path(__file__).parent / "public"
@@ -55,6 +56,10 @@ assert {"app.js", "style.css", "screening.js", "screening.css"} <= home.includes
 assert len(home.players) == len(home.buttons) > 0
 durations = {"media/shangxia-lake.mp4": 10}
 assert [v["src"] for v in home.players] == list(durations)
+sizes = json.loads((root.parent / "lib/movie-sizes.json").read_text())
+assert sizes == {"/" + name: (root / name).stat().st_size for name in durations}
+for name in durations:
+    assert (root.parent / "functions" / (name + ".js")).is_file()
 for video, button in zip(home.players, home.buttons):
     assert {"controls", "playsinline"} <= video.keys() and "autoplay" not in video
     assert video["preload"] == "none" and video["aria-label"]
@@ -96,3 +101,22 @@ if len(sys.argv) == 2:
 
     with ThreadPoolExecutor(4) as workers:
         print(len(list(workers.map(verify, assets))), "public assets verified")
+
+    # A normal 200 for the entire file can look correct but fail on WebKit.
+    for name in durations:
+        url = origin + "/" + name
+        raw = (root / name).read_bytes()
+        size = len(raw)
+        for start, end in [(0, 1), (size // 2, size // 2 + 511), (size - 32, size - 1)]:
+            request = Request(url, headers={"Range": f"bytes={start}-{end}"})
+            with urlopen(request, timeout=30) as response:
+                assert response.status == 206, (url, response.status)
+                assert response.headers["Content-Range"] == f"bytes {start}-{end}/{size}", url
+                assert int(response.headers["Content-Length"]) == end - start + 1, url
+                assert response.read() == raw[start:end + 1], url
+        try:
+            with urlopen(Request(url, headers={"Range": f"bytes={size}-"}), timeout=30):
+                raise AssertionError(f"Range beyond EOF was accepted for {url}")
+        except HTTPError as error:
+            assert error.code == 416 and error.headers["Content-Range"] == f"bytes */{size}", url
+        print(name, "byte ranges verified")

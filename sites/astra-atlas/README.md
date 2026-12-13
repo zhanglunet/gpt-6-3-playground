@@ -2,7 +2,7 @@
 
 [当前公开站点](https://astra-atlas-zhanglunet.pages.dev/) · [范例与资料 JSON](public/data.json) · [回到实验仓库](../../README.md)
 
-截至 2026 年 12 月 13 日，站内有 407 条范例和 41 份资料。外部资料截至 12 月 12 日。支持分类、来源筛选、关键词搜索、收藏、列表与网格视图、导出当前筛选结果。收藏保存在访客浏览器内，换域名后不会自动转移。所有站点资源都在 [public/](public/)，可独立托管。外部作品保留原始链接。
+截至 2026 年 12 月 13 日，站内有 407 条范例和 41 份资料。外部资料截至 12 月 12 日。支持分类、来源筛选、关键词搜索、收藏、列表与网格视图、导出当前筛选结果。收藏保存在访客浏览器内，换域名后不会自动转移。静态文件存放在 [public/](public/)，首屏视频的分段读取由 [Pages Functions](functions/media/) 提供。外部作品保留原始链接。
 
 [范例清单 CSV](exports/astra-examples.csv?raw=true) · [资料清单 CSV](exports/astra-references.csv?raw=true) · [公众号文章与素材包](../../articles/wechat/)
 
@@ -16,6 +16,10 @@
 - [media/](public/media/) 保存本站六部短片的网页播放版，单个文件小于 25 MiB。高清原片仍在 [video/](../../video/)。原始视频的版权说明见各项目记录。
 - 外部视频直接从原平台加载，未复制到本站。浏览器会在浏览封面、播放视频或使用原帖播放器时连接相应平台。X 视频无法载入时自动切换至原帖嵌入，也可手动切换。平台登录要求、地区限制、删帖或网络状况均可能影响播放。
 - 新增视频时在 [data.json](public/data.json) 相应条目中填写 `video`（可嵌入的 HTTPS 视频地址或 `media/文件名.mp4`），可选 `cover`（HTTPS 封面）、`seconds`（秒数）与 `clip`（片段说明）。无视频的条目省略这些字段。
+
+### 影片分段读取
+
+部分浏览器会先请求 MP4 的前两个字节。静态托管若直接返回整份文件，WebKit 可能无法播放，Chromium 可能无法拖动进度条。[视频处理代码](lib/media-range.js)只作用于首屏影片路径，依据 `Range` 返回指定区间和 `206 Partial Content`，越界返回 `416`。封面、页面和清单仍由静态服务提供。若替换网页视频，请同步 [文件大小](lib/movie-sizes.json)。`verify.py` 会检查文件大小、首屏与清单的对应关系，并在指定线上地址时抽查开头、中间、结尾和越界请求。
 
 ## 数据说明
 
@@ -55,13 +59,15 @@
 
 ## 本地检查与手动发布
 
-在本目录执行以下命令。站点无需打包，直接发布 public 目录。请勿将仓库根目录作为发布目录。
+在本目录执行以下命令，确保 Wrangler 同时读取同级的 `functions/` 和 `lib/`。只提供静态文件的 HTTP 服务可以检查排版，不能验证影片分段读取。
 
 ```sh
 node --check public/app.js
 node --check public/screening.js
 python3 verify.py
-python3 -m http.server 8080 --directory public
+wrangler pages dev public --port 8788
+# 在另一个终端进入同一目录
+python3 verify.py http://127.0.0.1:8788
 ```
 
 [wrangler.jsonc](wrangler.jsonc) 指定 Cloudflare Pages 项目名和静态目录。后续更新可用已登录目标账户的 Wrangler 从此目录部署，生产分支为 main。

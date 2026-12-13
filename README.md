@@ -6,6 +6,7 @@
 
 | 下载 | 大小 | 内容 |
 | --- | ---: | --- |
+| [Astra Atlas v1.0.0 网站包](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/astra-atlas-v1.0.0.zip) | 55.5 MB | 408 条范例、41 份资料、7 条本站视频、分段播放代码和本地运行说明 |
 | [公众号图文包](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/astra-wechat-images.zip) | 16.7 MB | Markdown 本地稿、8 张配图、交互对照页及排版说明 |
 | [公众号完整包](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/astra-wechat.zip) | 173.0 MB | 含图文包内容、三版 MP4 和二三版同步对照视频 |
 | [第三版工程包](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/blender-projects.zip) | 85.1 MB | 两个 .blend、机位表、俯视路线图、两条音轨和说明 |

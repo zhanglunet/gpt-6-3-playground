@@ -52,7 +52,9 @@ class FeaturedFilms(HTMLParser):
 home = FeaturedFilms()
 home.feed((root / "index.html").read_text(encoding="utf-8"))
 home.close()
-assert {"app.js", "style.css", "screening.js", "screening.css"} <= home.includes
+assert {"app.js", "style.css", "screening.js", "screening.css", "project-links.css"} <= home.includes
+for name in home.includes:
+    assert (root / name).is_file(), name
 assert len(home.players) == len(home.buttons) > 0
 durations = {"media/shangxia-lake.mp4": 10, "media/shangxia-compare.mp4": 10}
 assert [v["src"] for v in home.players] == list(durations)
@@ -69,7 +71,7 @@ for video, button in zip(home.players, home.buttons):
     assert str(film["seconds"]) in button["aria-label"]
     assert film["s"] == "本站实验" and film["links"][0][1].endswith(".mp4")
 print("Featured films:", ", ".join(durations))
-for name in ["app.js","screening.js","screening.css","style.css","index.html","mark.svg","tennis.svg","bath.svg","ocean.svg","car.svg"] + [f"v{i}.svg" for i in range(10)]:
+for name in ["index.html","mark.svg","tennis.svg","bath.svg","ocean.svg","car.svg"] + [f"v{i}.svg" for i in range(10)]:
     assert (root / name).is_file(), name
 print(f"{len(examples)} examples, {len(references)} references")
 assets = []

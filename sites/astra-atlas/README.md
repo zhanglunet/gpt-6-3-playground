@@ -6,6 +6,8 @@
 
 [范例清单 CSV](exports/astra-examples.csv?raw=true) · [资料清单 CSV](exports/astra-references.csv?raw=true) · [公众号文章与素材包](../../articles/wechat/)
 
+首页导航下方提供 GitHub 仓库、最新 Release 和网站 ZIP 包三个入口。链接直接写在 [首页](public/index.html) 的 `project-links` 区域，关闭 JavaScript 也能使用。发布新版时，请一并更新版本号、发布页地址、下载地址、文件名和包大小，并与[仓库首页](../../README.md)核对。
+
 ## 直接播放
 
 [《圆明园 · 上下天光》第三版](https://astra-atlas-zhanglunet.pages.dev/#shangxia)在首页首屏播放。[10 秒正片](public/media/shangxia-lake.mp4?raw=true)保留宽银幕构图，[10 秒同步对照](public/media/shangxia-compare.mp4?raw=true)将第二版和第三版上下排列。点击封面即可原位播放，手机上对照画面会自动展开。点击「高清原片」可获取原有的 1920 × 816 正片或 1280 × 1280 对照片。网页使用同源 H.264 视频、AAC 立体声和 WebP 封面。播放器不自动播放，默认只加载封面，打开其他视频时暂停上一部。

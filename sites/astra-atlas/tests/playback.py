@@ -29,6 +29,26 @@ def check(browser, url, mobile):
     page.wait_for_selector('#items article[data-id="p6"]')
     page.evaluate("document.fonts.ready")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    links = page.locator(".project-links a")
+    assert links.count() == 3
+    assert links.evaluate_all(
+        """links => links.every(link => {
+          const rect = link.getBoundingClientRect();
+          return rect.width > 0 && rect.height > 0 && rect.left >= 0 &&
+                 rect.right <= innerWidth && rect.top >= 0 && rect.bottom <= innerHeight &&
+                 link.contains(document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2));
+        })"""
+    )
+    repo = "https://github.com/zhanglunet/gpt-6-3-playground"
+    version = page.locator(".project-links .release strong").inner_text()
+    assert version.startswith("v") and repo.removeprefix("https://") in links.nth(0).inner_text()
+    assert links.nth(0).get_attribute("href") == repo
+    assert links.nth(1).get_attribute("href") == f"{repo}/releases/tag/{version}"
+    package = links.nth(2)
+    filename = f"astra-atlas-{version}.zip"
+    assert package.get_attribute("download") == filename
+    href = package.get_attribute("href")
+    assert href.startswith(repo + "/") and href.endswith("/" + filename)
     assert page.locator(".film video").count() == 2
     assert page.evaluate(
         """() => [...document.querySelectorAll('.film video')].every(
@@ -95,7 +115,7 @@ def check(browser, url, mobile):
     page.wait_for_function("() => !document.querySelector('#movie').hasAttribute('src')")
     assert not errors, errors
     page.close()
-    print(f"{width}×{height} · playback, switching, seeking, replay and catalogue OK")
+    print(f"{width}×{height} · {version} links, playback, switching, seeking, replay and catalogue OK")
 
 
 def main():

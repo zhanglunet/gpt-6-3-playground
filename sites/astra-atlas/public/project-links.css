@@ -1,0 +1,97 @@
+/* Keep the site package distinct from the filtered catalogue export. */
+.actions #export {
+  background: white;
+  color: #424c67;
+  box-shadow: inset 0 0 0 1px #d9ddeb;
+}
+.actions #export:hover { color: var(--blue); box-shadow: inset 0 0 0 1px currentColor; }
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: clamp(14px, 2vw, 28px);
+  margin: 18px 0;
+  padding: 10px 12px 10px 20px;
+  background: #f4f6ff;
+  border: 1px solid #dce2fb;
+  border-radius: 14px;
+  font-size: .92rem;
+}
+.project-links + .screening { margin-top: 0; }
+.project-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #414d6d;
+  white-space: nowrap;
+  border-radius: 8px;
+}
+.project-links .repository { margin-right: auto; min-width: 0; color: #181e35; }
+.repository span { white-space: normal; overflow-wrap: anywhere; }
+.repository svg:first-child { width: 24px; height: 24px; margin-right: 2px; }
+.repository svg:last-child { width: 16px; height: 16px; color: #586281; }
+.project-links strong { font-weight: 650; }
+.release strong { color: #263ed0; background: #e2e7ff; border-radius: 6px; padding: 4px 8px; }
+.project-links a:hover { color: var(--blue); }
+.repository:hover span, .release:hover { text-decoration: underline; text-underline-offset: 3px; }
+.project-links .package {
+  background: var(--blue);
+  color: white;
+  padding: 0 16px;
+  font-weight: 600;
+}
+.project-links .package:hover { background: #1834cd; color: white; }
+.package small { font-size: .8rem; font-weight: 500; }
+@media (max-width: 920px) {
+  .project-links { gap: 12px; padding: 8px 10px 8px 14px; font-size: .84rem; margin: 14px 0; }
+  .project-links a { gap: 6px; min-height: 36px; }
+  .project-links .package { padding: 0 12px; }
+  .repository svg:first-child { width: 21px; height: 21px; }
+  .release strong { padding: 3px 6px; }
+}
+@media (max-width: 840px) {
+  .package-size { display: none; }
+}
+@media (min-width: 681px) and (max-width: 780px) {
+  .project-links { font-size: .8rem; gap: 8px; }
+  .repository svg:last-child, .release svg { display: none; }
+}
+@media (max-width: 680px) {
+  .project-links { gap: 3px 8px; padding: 5px 12px 9px; margin: 12px 0; }
+  .project-links .repository { width: 100%; }
+  .repository svg:last-child { margin-left: auto; }
+  .project-links .release { margin-right: auto; }
+  .package-size { display: inline; }
+}
+@media (max-width: 440px) {
+  .project-links { font-size: .8rem; }
+  .package-size { display: none; }
+  .project-links .package { padding: 0 10px; }
+}
+@media (max-width: 365px) {
+  .project-links { font-size: .75rem; padding-inline: 9px; }
+  .repository svg:last-child, .release svg { display: none; }
+}
+/* Leave both play buttons in view on short screens. */
+@media (orientation: portrait) and (max-width: 680px) and (max-height: 800px) {
+  .bar { padding-top: 7px; }
+  nav { height: 36px; }
+  .project-links { margin: 7px 0; padding-block: 3px 6px; }
+  .project-links .repository { min-height: 29px; }
+}
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 520px) {
+  .project-links { flex-wrap: nowrap; gap: 6px; padding: 3px 8px; font-size: .76rem; margin: 4px 0; }
+  .project-links a { min-height: 30px; gap: 4px; }
+  .project-links .repository { width: auto; }
+  .project-links .package { padding: 0 8px; }
+  .repository svg:last-child, .release svg, .package-name, .package-size { display: none; }
+}
+@media (min-width: 640px) and (max-height: 520px) {
+  .bar { height: 50px; padding-top: 0; flex-wrap: nowrap; gap: 3%; }
+  .brand span { display: none; }
+  nav { height: 100%; width: auto; order: 0; gap: 16px; }
+}
+@media (max-width: 580px) and (max-height: 520px) {
+  .package svg { display: none; }
+}

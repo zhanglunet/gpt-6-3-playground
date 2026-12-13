@@ -2,11 +2,11 @@
 
 用 GPT-6.3 做视频、查史料、写代码。这里收录六个视频项目、圆明园的三版 Blender 工程、微信公众号文章和 Astra Atlas 范例库源码。每个视频项目都附有制作记录。
 
-[浏览 406 条范例](https://astra-atlas-zhanglunet.pages.dev/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
+[浏览 407 条范例](https://astra-atlas-zhanglunet.pages.dev/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
 
 ## 圆明园 · 上下天光
 
-**[观看第三版](video/006-shangxia/v3/release/lake.mp4?raw=true)** · [手机播放版](video/006-shangxia/v3/release/mobile/lake.mp4?raw=true) · [第二、三版同步对照](video/006-shangxia/v3/release/compare.mp4?raw=true) · [手机版对照](video/006-shangxia/v3/release/mobile/compare.mp4?raw=true)
+**[首页在线播放](https://astra-atlas-zhanglunet.pages.dev/#shangxia)** · [第三版高清原片](video/006-shangxia/v3/release/lake.mp4?raw=true) · [手机播放版](video/006-shangxia/v3/release/mobile/lake.mp4?raw=true) · [第二、三版同步对照](video/006-shangxia/v3/release/compare.mp4?raw=true) · [手机版对照](video/006-shangxia/v3/release/mobile/compare.mp4?raw=true)
 
 [![从湖面看上下天光，点击打开第三版 10 秒长镜头](video/006-shangxia/v3/release/cover.jpg)](video/006-shangxia/v3/release/lake.mp4?raw=true)
 
@@ -49,9 +49,9 @@
 
 [访问公开站点](https://astra-atlas-zhanglunet.pages.dev/) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
 
-按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [391 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中五部本站作品提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
+按 10 个领域浏览 407 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [392 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中六部本站作品提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。外部资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
 
-[下载 406 条范例 CSV](sites/astra-atlas/exports/astra-examples.csv?raw=true) · [下载 41 份资料索引 CSV](sites/astra-atlas/exports/astra-references.csv?raw=true)
+[下载 407 条范例 CSV](sites/astra-atlas/exports/astra-examples.csv?raw=true) · [下载 41 份资料索引 CSV](sites/astra-atlas/exports/astra-references.csv?raw=true)
 
 范例库保留外部作品的原帖和播放入口。外部视频由原平台提供，访问受平台权限和链接有效期影响。
 

@@ -1,8 +1,86 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><title>Astra Atlas · GPT-6.3 范例库</title><link rel="stylesheet" href="style.css"><link rel="icon" href="mark.svg"></head>
-<body><header><div class="wrap bar"><a class="brand" href="./"><img src="mark.svg" width="33" height="33" alt="">Astra Atlas</a><nav><button data-tab="0">范例清单</button><button data-tab="1">资料索引</button><button data-tab="2">我的收藏 <small id="fav"></small></button></nav><div class="actions"><button id="about" title="收录说明" aria-label="收录说明"></button><button id="export">导出 CSV</button></div></div></header>
-<main><div class="wrap">
-<section class="hero"><div class="art"><canvas id="art" width="1520" height="620"></canvas></div><div class="copy"><div class="kicker"><span></span> ASTRA COLLECTION　/　2026.12.12</div><h1>GPT-6.3 <em>Astra</em> 范例库</h1><div class="stats" id="stats"></div></div></section>
-<section id="catalog"><div class="top"><h2 id="heading">范例清单</h2><span id="total" aria-live="polite"></span><div class="controls"><label class="search"><span id="mag"></span><input id="q" type="search" placeholder="搜索范例、作者或关键词" aria-label="搜索"><kbd>/</kbd></label><label class="select"><select id="source" aria-label="按来源筛选"></select></label><div class="views"><button id="list" aria-label="列表视图"></button><button id="grid" aria-label="网格视图"></button></div></div></div>
-<div class="chips" id="chips"></div><div id="tags"><button id="videoOnly" aria-pressed="false">只看视频</button></div><div id="items"></div><div id="pages"></div></section>
-<footer><span>Astra Atlas　·　独立整理，非 OpenAI 官方网站</span><button id="method">数据来源与收录说明</button></footer></div></main><dialog id="modal"><button id="close" aria-label="关闭"></button><div id="details"></div></dialog><div id="toast" role="status"></div>
-<script src="app.js"></script></body></html>
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="观看《圆明园 · 上下天光》第三版 10 秒正片，浏览 GPT-6.3 的视频、三维、编程与设计范例。">
+  <meta property="og:title" content="圆明园 · 上下天光｜Astra Atlas">
+  <meta property="og:description" content="观看《圆明园 · 上下天光》第三版 10 秒正片，浏览 GPT-6.3 的视频、三维、编程与设计范例。">
+  <meta property="og:image" content="https://astra-atlas-zhanglunet.pages.dev/media/shangxia-lake.webp">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://astra-atlas-zhanglunet.pages.dev/">
+  <title>Astra Atlas · GPT-6.3 范例库</title>
+  <link rel="icon" href="mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="screening.css">
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="./"><img src="mark.svg" width="33" height="33" alt="">Astra Atlas<span>GPT-6.3 范例库</span></a>
+      <nav aria-label="资料导航">
+        <button data-tab="0">范例清单</button>
+        <button data-tab="1">资料索引</button>
+        <button data-tab="2">我的收藏 <small id="fav"></small></button>
+      </nav>
+      <div class="actions">
+        <button id="about" title="收录说明" aria-label="收录说明"></button>
+        <button id="export">导出 CSV</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="screening screening-solo" id="shangxia" aria-labelledby="film-title">
+      <div class="screening-info">
+        <div class="film-intro">
+          <div class="film-series">本站作品<span></span>BLENDER 第三版</div>
+          <h1 id="film-title">圆明园<em>·</em>上下天光</h1>
+          <p>循着 1744 年《圆明园四十景图咏》第八景，想象后湖北岸的楼阁、曲桥与水亭。</p>
+        </div>
+        <a class="making" href="https://github.com/zhanglunet/gpt-6-3-playground/blob/main/video/006-shangxia/v3/PROCESS.md" target="_blank" rel="noopener">制作手记<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+      </div>
+      <div class="films">
+          <figure class="film" id="lake">
+            <div class="film-frame">
+              <video controls playsinline preload="none" aria-label="圆明园 · 上下天光｜第三版 10 秒正片" width="1280" height="544"
+                     poster="media/shangxia-lake.webp" src="media/shangxia-lake.mp4">
+                <a href="media/shangxia-lake.mp4">打开10 秒正片</a>
+              </video>
+              <button type="button" class="film-play" aria-label="播放10 秒正片" hidden>
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 4.3a1.5 1.5 0 0 1 2.25-1.29l13 7.7a1.5 1.5 0 0 1 0 2.58l-13 7.7A1.5 1.5 0 0 1 7 19.7Z"/></svg>
+              </button>
+            </div>
+            <figcaption>
+              <div><strong>10 秒正片</strong><span>后湖长镜头</span></div>
+              <a href="https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/v3/release/lake.mp4" aria-label="下载10 秒正片高清原片" target="_blank" rel="noopener">高清原片<svg viewBox="0 0 20 20" fill="none" aria-hidden="true"><path d="M5 15 15 5M5 5h10v10" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"/></svg></a>
+            </figcaption>
+            <p class="film-status" role="status"></p>
+          </figure>
+      </div>
+    </section>
+    <section id="catalog" aria-labelledby="heading">
+      <div class="top">
+        <div class="collection-title">
+          <div><h2 id="heading">范例清单</h2><span id="total" aria-live="polite"></span></div>
+          <div class="stats" id="stats"></div>
+        </div>
+        <div class="controls">
+          <label class="search"><span id="mag"></span><input id="q" type="search" placeholder="搜索范例、作者或关键词" aria-label="搜索"><kbd>/</kbd></label>
+          <label class="select"><select id="source" aria-label="按来源筛选"></select></label>
+          <div class="views"><button id="list" aria-label="列表视图"></button><button id="grid" aria-label="网格视图"></button></div>
+        </div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div id="tags"><button id="videoOnly" aria-pressed="false">只看视频</button></div>
+      <div id="items"></div>
+      <div id="pages"></div>
+    </section>
+    <footer><span>Astra Atlas　·　独立整理，非 OpenAI 官方网站</span><button id="method">数据来源与收录说明</button></footer>
+  </main>
+  <dialog id="modal"><button id="close" aria-label="关闭"></button><div id="details"></div></dialog>
+  <div id="toast" role="status"></div>
+  <script src="screening.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

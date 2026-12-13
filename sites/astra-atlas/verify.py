@@ -2,6 +2,7 @@
 import hashlib
 import json
 import sys
+from html.parser import HTMLParser
 from pathlib import Path
 from urllib.parse import quote
 from urllib.request import Request, urlopen
@@ -27,7 +28,43 @@ for item in records:
     if item.get("cover"):
         assert item["cover"].startswith("https://"), item["id"]
 print(sum(bool(item.get("video")) for item in examples), "video entries")
-for name in ["app.js","style.css","index.html","mark.svg","tennis.svg","bath.svg","ocean.svg","car.svg"] + [f"v{i}.svg" for i in range(10)]:
+# Keep the two paths to a film (the featured player and its searchable record) in sync.
+class FeaturedFilms(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.players = []
+        self.buttons = []
+        self.includes = set()
+
+    def handle_starttag(self, tag, attrs):
+        item = dict(attrs)
+        if tag == "video":
+            self.players.append(item)
+        elif tag == "button" and "film-play" in item.get("class", "").split():
+            self.buttons.append(item)
+        elif tag == "script":
+            self.includes.add(item.get("src"))
+        elif tag == "link" and item.get("rel") == "stylesheet":
+            self.includes.add(item.get("href"))
+
+
+home = FeaturedFilms()
+home.feed((root / "index.html").read_text(encoding="utf-8"))
+home.close()
+assert {"app.js", "style.css", "screening.js", "screening.css"} <= home.includes
+assert len(home.players) == len(home.buttons) > 0
+durations = {"media/shangxia-lake.mp4": 10}
+assert [v["src"] for v in home.players] == list(durations)
+for video, button in zip(home.players, home.buttons):
+    assert {"controls", "playsinline"} <= video.keys() and "autoplay" not in video
+    assert video["preload"] == "none" and video["aria-label"]
+    film, = [e for e in examples if e.get("video") == video["src"]]
+    assert film["img"] == video["poster"] and (root / video["poster"]).is_file()
+    assert film["seconds"] == durations[video["src"]]
+    assert str(film["seconds"]) in button["aria-label"]
+    assert film["s"] == "本站实验" and film["links"][0][1].endswith(".mp4")
+print("Featured films:", ", ".join(durations))
+for name in ["app.js","screening.js","screening.css","style.css","index.html","mark.svg","tennis.svg","bath.svg","ocean.svg","car.svg"] + [f"v{i}.svg" for i in range(10)]:
     assert (root / name).is_file(), name
 print(f"{len(examples)} examples, {len(references)} references")
 assets = []

@@ -1,18 +1,7 @@
 const $=x=>document.getElementById(x);
 const icons={info:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0 M12 11v6 M12 7h.1',down:'M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5',search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0m-2 5 6 6',list:'M4 5h1m4 0h12M4 12h1m4 0h12M4 19h1m4 0h12',grid:'M3 3h7v7H3ZM14 3h7v7h-7ZM3 14h7v7H3ZM14 14h7v7h-7Z',save:'M5 4q0-1 1-1h12q1 0 1 1v17l-7-5-7 5Z',x:'M5 5l14 14M5 19 19 5',official:'M12 2l8 4v6q0 6-8 10-8-4-8-10V6ZM8 11l3 3 5-5',user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0M4 21a8 7 0 1 1 16 0',world:'M22 12a10 10 0 1 1-20 0 10 10 0 0 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',lab:'M8 3h8M10 3v7L3 20q0 1 2 1h14q2 0 2-1L14 10V3M7 15h10'};
 const icon=n=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+icons[n]+'"/></svg>';
-function hero(){
- const ctx=$('art').getContext('2d'),pi=Math.PI;
- ctx.scale(2,2);ctx.translate(402,154);ctx.rotate(-.22);
- for(let i=0;i<154;i++){
- const a=i/154*2*pi;ctx.beginPath();
- for(let j=0;j<=360;j++){
- const t=j/360*2*pi, k=1.12+.27*Math.cos(3*t+a),x=k*206*Math.cos(t)+45*Math.sin(2*t+a),y=k*106*Math.sin(t)+67*Math.cos(2*t+a);
- ctx.lineTo(x,y)}
- ctx.closePath();ctx.lineWidth=.85;ctx.strokeStyle='rgba(29,65,245,'+(.24+.25*(Math.cos(a)+1))+')';ctx.stroke()
- }
-}
-hero();$('mag').innerHTML=icon('search');$('about').innerHTML=icon('info');$('export').insertAdjacentHTML('afterbegin',icon('down'));$('list').innerHTML=icon('list');$('grid').innerHTML=icon('grid');$('close').innerHTML=icon('x');
+$('mag').innerHTML=icon('search');$('about').innerHTML=icon('info');$('export').insertAdjacentHTML('afterbegin',icon('down'));$('list').innerHTML=icon('list');$('grid').innerHTML=icon('grid');$('close').innerHTML=icon('x');
 const esc=x=>String(x).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const link=(u,t)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(u)+'">'+esc(t)+'</a>';
 let data,all,tab=0,cat='全部',page=1,grid=false,found=[],saved=new Set(),timer;
@@ -75,7 +64,7 @@ function player(o){
 }
 function base(){return tab==2?all.filter(x=>saved.has(x.id)):data[tab]}
 let videoOnly=false;
-function reset(t=tab){videoOnly=false;tab=t;cat='全部';page=1;$('q').value='';$('source').innerHTML='<option value="">全部来源</option>'+[...new Set(base().map(x=>x.s))].map(s=>'<option>'+s+'</option>').join('');$('q').placeholder=['搜索范例、作者或关键词','搜索文档、文章或作者','搜索收藏'][tab];document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===t));$('heading').textContent=['范例清单','资料索引','我的收藏'][t];render()}
+function reset(t=tab){videoOnly=false;tab=t;cat='全部';page=1;$('q').value='';$('source').innerHTML='<option value="">全部来源</option>'+[...new Set(base().map(x=>x.s))].map(s=>'<option>'+s+'</option>').join('');$('q').placeholder=['搜索范例或作者','搜索资料或作者','搜索收藏'][tab];document.querySelectorAll('nav button').forEach((b,i)=>b.classList.toggle('on',i===t));$('heading').textContent=['范例清单','资料索引','我的收藏'][t];render()}
 function render(){
  const arr=base(),cats=[...new Set(arr.map(x=>x.c))];if(tab===0)cats.sort((a,b)=>tags.indexOf(a)-tags.indexOf(b));
  $('fav').textContent=saved.size||'';$('chips').innerHTML=['全部',...cats].map(c=>'<button class="'+(cat==c?'on':'')+'" aria-pressed="'+(c==cat)+'" data-cat="'+c+'">'+c+'</button>').join('');
@@ -103,12 +92,18 @@ function detail(o){
  if(o.video){$('modal').classList.add('cinema');startVideo(o)}
  $('dialogsave').onclick=()=>{save(o);$('dialogsave').textContent=saved.has(o.id)?'取消收藏':'加入收藏'}
 }
-function about(){modal('<h2>关于这份清单</h2><p>资料截于 2026 年 12 月 12 日。GPT-6.3 Astra 的 API 标识为 <b>gpt-6.3-astra</b>。多媒体项目可能借助代码、绘图、渲染或编辑工具完成。模型页列出的直接输出为文本。</p><p><b>官方演示</b> 来自 OpenAI 发布页，按任务拆分。<b>作者项目</b> 根据项目页或仓库作者声明归类。<b>本站实验</b> 是 zhanglunet 的五部作品，模型版本未独立核验。</p><p><b>社区索引</b> 依据 '+link('https://github.com/flowith-ai/awesome-gpt-6.3-astra','Flowith 开放数据（CC0）')+' 中的原帖摘录筛选，排除标记待审、链接损坏和未提及 6.3 的记录。部分标题沿用原文。以帖子计数，同一作品可能有多个帖子。未逐项验证模型或复现结果。</p><p>资料索引包含官方文档、独立评测、项目合集与工具。社区视频与封面由原平台提供，版权归原作者。播放受来源平台和网络可用性影响。其余封面包含分类插画及本站视频截帧。收藏保存在当前浏览器。导出包含当前筛选的所有页。</p><div class="btns">'+link('https://developers.openai.com/api/docs/models/gpt-6.3-astra','模型文档')+link('https://github.com/zhanglunet/gpt-6-3-playground','实验仓库')+'</div>')}
+function about(){modal('<h2>关于这份清单</h2><p>外部资料截于 2026 年 12 月 12 日，本站作品另行更新。GPT-6.3 Astra 的 API 标识为 <b>gpt-6.3-astra</b>。多媒体项目可能借助代码、绘图、渲染或编辑工具完成。模型页列出的直接输出为文本。</p><p><b>官方演示</b> 来自 OpenAI 发布页，按任务拆分。<b>作者项目</b> 根据项目页或仓库作者声明归类。<b>本站实验</b> 收录 zhanglunet 的作品，模型版本未独立核验。</p><p><b>社区索引</b> 依据 '+link('https://github.com/flowith-ai/awesome-gpt-6.3-astra','Flowith 开放数据（CC0）')+' 中的原帖摘录筛选，排除标记待审、链接损坏和未提及 6.3 的记录。部分标题沿用原文。以帖子计数，同一作品可能有多个帖子。未逐项验证模型或复现结果。</p><p>资料索引包含官方文档、独立评测、项目合集与工具。社区视频与封面由原平台提供，版权归原作者。播放受来源平台和网络可用性影响。其余封面包含分类插画及本站视频截帧。收藏保存在当前浏览器。导出包含当前筛选的所有页。</p><div class="btns">'+link('https://developers.openai.com/api/docs/models/gpt-6.3-astra','模型文档')+link('https://github.com/zhanglunet/gpt-6-3-playground','实验仓库')+'</div>')}
 $('close').onclick=()=>$('modal').close();$('modal').onclick=e=>{if(e.target===$('modal')){let r=$('modal').getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)$('modal').close()}};
 $('about').onclick=$('method').onclick=about;
 function start(d){
- data=d;all=data.flat();$('stats').innerHTML='<span><b>'+data[0].length+'</b> 条范例</span><i></i><span><b>'+data[1].length+'</b> 份资料</span><i></i><span><b>'+tags.length+'</b> 个领域</span>';
- document.querySelector('nav').onclick=e=>{if(e.target.closest('button'))reset(+e.target.closest('button').dataset.tab)};
+ data=d;all=data.flat();$('stats').innerHTML='<span>GPT-6.3 Astra</span><i></i><span><b>'+tags.length+'</b> 个领域</span><i></i><span><b>'+data[1].length+'</b> 份资料</span>';
+ document.querySelector('nav').onclick=e=>{
+  const button=e.target.closest('button');
+  if(button){
+   reset(+button.dataset.tab);
+   $('catalog').scrollIntoView({block:'start'});
+  }
+ };
  $('videoOnly').onclick=()=>{videoOnly=!videoOnly;page=1;render()};
  $('q').oninput=$('source').onchange=()=>{page=1;render()};
  $('chips').onclick=e=>{if(e.target.dataset.cat){cat=e.target.dataset.cat;page=1;render()}};

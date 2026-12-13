@@ -1,5 +1,7 @@
 # 006　圆明园 · 上下天光
 
+[第三版工程与制作过程](v3/) · [10 秒长镜头](v3/release/lake.mp4?raw=true) · [二、三版同步对照](v3/release/compare.mp4?raw=true) · [三版静帧](v3/release/three.jpg)
+
 [第二版宽幅漫游与制作过程](v2/) · [同机位对照](v2/release/compare.jpg)
 
 ## 第一版

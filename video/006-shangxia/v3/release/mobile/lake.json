@@ -1,0 +1,50 @@
+{
+  "streams": [
+    {
+      "codec_name": "h264",
+      "width": 1280,
+      "height": 544,
+      "pix_fmt": "yuv420p",
+      "color_space": "bt709",
+      "r_frame_rate": "24/1",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_read_frames": "240"
+    },
+    {
+      "codec_name": "aac",
+      "sample_rate": "48000",
+      "channels": 2,
+      "r_frame_rate": "0/0",
+      "start_time": "0.000000",
+      "duration": "10.000000",
+      "nb_read_frames": "469"
+    }
+  ],
+  "presentation_times_checked": 240,
+  "keyframe_indices": [
+    0,
+    96,
+    192
+  ],
+  "bytes": 9517729,
+  "sha256": "55af46f841263a1fd8bb2dbe7d0e86e9a59a94255c16921f52ef4758c4bd26c7",
+  "decoded": {
+    "distinct_decoded_gray_thumbnails": 240,
+    "lowest_luma": 72.19,
+    "highest_luma": 78.98,
+    "adjacent_frame_mean_abs_diff": [
+      {
+        "first_frame": 1,
+        "last_frame": 240,
+        "min_step": 1.381,
+        "max_step": 4.018,
+        "median_step": 3.146,
+        "largest_step_after_frame": 125
+      }
+    ],
+    "cuts_after_frames": {}
+  },
+  "max_frame_diff_vs_master": 1.016,
+  "audio_identical_to_master": true
+}

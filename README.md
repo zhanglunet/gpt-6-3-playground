@@ -20,7 +20,7 @@
 
 | 成片 MP4 | 时长 | 画面 | 制作记录 |
 | --- | --- | --- | --- |
-| [006 圆明园 · 上下天光](video/006-shangxia/v2/release/lake.mp4?raw=true) | 10 秒 | Blender 宽幅三维漫游 | [建模与试拍](video/006-shangxia/v2/PROCESS.md) · [宽幅静帧](video/006-shangxia/v2/release/plate.png) |
+| [006 圆明园 · 上下天光](video/006-shangxia/v3/release/lake.mp4?raw=true) | 10 秒 | Blender 第三版 · 湖面长镜头 | [工程与制作](video/006-shangxia/v3/) · [二、三版同步播放](video/006-shangxia/v3/release/compare.mp4?raw=true) |
 | [005 圆明园 · 后湖的石阶](video/005-yuanmingyuan/release/garden.mp4?raw=true) | 97 秒 | 清宫画册、照片与 AI 复原 | [四十景图录](video/005-yuanmingyuan/ATLAS.md) · [年代与位置](video/005-yuanmingyuan/HISTORY.md) |
 | [004 牛津大学 · 屋顶与街道](video/004-oxford/release/oxford.mp4?raw=true) | 34 秒 | 竖屏实拍 | [五段素材来源](video/004-oxford/sources.md) · [分镜与配乐](video/004-oxford/README.md) |
 | [003 耒阳 · 通往附小的小路](video/003-leiyang/release/leiyang.mp4?raw=true) | 52 秒 | 地图与 AI 情景推想 | [今昔地图与校址考证](video/003-leiyang/README.md) |
@@ -31,13 +31,15 @@
 
 ## 圆明园 · 上下天光
 
-[第二版宽幅漫游](video/006-shangxia/v2/release/lake.mp4?raw=true) · [两版同机位对照](video/006-shangxia/v2/release/compare.jpg) · [新版工程与制作记录](video/006-shangxia/v2/)
+[第三版 10 秒长镜头](video/006-shangxia/v3/release/lake.mp4?raw=true) · [二、三版同步播放](video/006-shangxia/v3/release/compare.mp4?raw=true) · [三版同机位长图](video/006-shangxia/v3/release/three.jpg) · [下载离线对照页](video/006-shangxia/v3/release/compare.html?raw=true)
 
-[第一版 10 秒漫游](video/006-shangxia/release/lake.mp4?raw=true) · [第一版 Blender 工程](video/006-shangxia/lake.blend?raw=true) · [机位路线](video/006-shangxia/release/plan.jpg) · [复现步骤](video/006-shangxia/)
+从乾隆九年《圆明园四十景图咏》第八景取形，在云端用 Blender 搭建后湖北岸的一段楼阁、曲桥和水亭。第三版把屋瓦铺到曲面上，加入垂柳摆动、木石纹理和水面反射。画中看不清的尺寸、材料和远岸按画意推想。点击下图观看 10 秒影片。
 
-从乾隆九年画册第八景取形，搭建主楼、曲桥与两座水亭。下面是第二版三维模型的首帧，点击观看连续镜头。
+[![第三版 · 从湖面看上下天光](video/006-shangxia/v3/release/cover.jpg)](video/006-shangxia/v3/release/lake.mp4?raw=true)
 
-[![上下天光三维漫游](video/006-shangxia/v2/release/cover.jpg)](video/006-shangxia/v2/release/lake.mp4?raw=true)
+[Blender 工程与复现步骤](video/006-shangxia/v3/) · [制作记录](video/006-shangxia/v3/PROCESS.md) · [七轮试拍](video/006-shangxia/v3/tests/) · [3840 像素宽幅图](video/006-shangxia/v3/release/plate.png) · [素材出处](video/006-shangxia/v3/assets/)
+
+[第二版宽幅漫游](video/006-shangxia/v2/release/lake.mp4?raw=true) · [第二版工程](video/006-shangxia/v2/) · [第一版样片](video/006-shangxia/release/lake.mp4?raw=true) · [第一版工程](video/006-shangxia/) · [前两版对照](video/006-shangxia/v2/release/compare.jpg)
 
 ## 圆明园 · 后湖的石阶
 

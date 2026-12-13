@@ -4,9 +4,11 @@
 
 要不要留下它们？答案取决于你想回到哪一年。
 
+为弄清这个问题，我翻了古画，也找了遗址照片。后来，我又让 AI 在云端用 Blender 搭出这座楼，把同一段镜头拍了三遍。
+
 ## 同一片湖面，隔了 269 年
 
-先看一张照片。2013 年春天，摄影者站在圆明园后湖边，拍下了对岸伸向水面的几级石阶。这里曾是圆明园四十景之一的“上下天光”。
+2013 年春天，摄影者站在圆明园后湖边，拍下了对岸伸向水面的几级石阶。这里曾是圆明园四十景之一的“上下天光”。
 
 ![后湖北岸的上下天光遗址与临水石阶](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/cea4d40503b8caa9c088630f36ba6ade346b81fe/video/005-yuanmingyuan/archive/2013.jpg)
 
@@ -34,7 +36,7 @@
 
 ## 在范例库里搜“圆明园”，能看到两种拍法
 
-做完短片，我想看看别人怎么用 AI 处理类似的题材。于是我把自己的实验、官方演示和社区作者公开分享的作品整理到一个可以搜索、播放和追溯出处的网站里。
+做完短片，我也想看看别人怎么用 AI 处理这类题材。于是我把自己的实验、官方演示和社区作品收进了一个范例库，方便搜索、播放和追溯出处。
 
 **[Astra Atlas · GPT-6.3 范例库](https://astra-atlas-zhanglunet.pages.dev/)**
 
@@ -56,19 +58,9 @@
 
 原来，建楼的程序每搭完一层，就自动盖上一个屋顶。可古画里的楼下层宽、上层窄，空出来的一圈正好让人走到栏杆边。我把下层多出来的屋顶拿掉，又沿着桥从头检查了一遍，把拐弯处没接上的几截栏杆补齐。
 
-![上下天光三维样片首帧，左侧长亭，右侧方亭](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/cover.jpg)
-
-*修改后的 Blender 画面。两座亭子按照画中轮廓分别建模。树冠、瓦色和山形做了简化，秋色是我为这条短片选的。*
-
 [观看 10 秒样片《上下天光》](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/release/lake.mp4) · [查看工程与试拍记录](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia)
 
-再看一遍，试试只盯着右边的亭子。开头它和主楼一起出现在画面里。摄影机向左前方移动，亭子很快就滑出了右边框，远山却只挪了一点。下面是摄影机实际走过的路线。
-
-![从湖面向主楼靠近的摄影机路线](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/plan.jpg)
-
-*红线是摄影机路线。俯视图取自三维模型，只画了这次拍摄用到的局部。*
-
-这次全程在云端完成，没用独立显卡。10 秒钟，Blender 实际画了 **240 帧**，每帧 960 × 540。把日志里每帧的用时加起来，光是渲染这 10 秒就用了约 4 分 54 秒。另存的一张 [4K 静帧](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/89c5cbca77f91abc43317f1aba66f419615da950/video/006-shangxia/release/plate.png)单独渲染了约 34 秒。画面还保留着几何棱角。至于桥到底多长、亭子有几面，仍然得回到史料里去找。
+第一版 10 秒，240 帧，在云端用 4 核 CPU 渲染了约 4 分 54 秒。这时的树还是一团团的色块。
 
 ## 再拍一次，问题出在水里
 
@@ -82,13 +74,39 @@
 
 后来我改用景物在岸上的位置来决定雾色。水上水下，同一根柱子用同一份距离。再加上水面本身的颜色和波纹，倒影终于和楼阁处在同一片暮色里。
 
-![同一机位的两次渲染，上图为第一版，下图为第二版](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/1440cd2098f517b79d91725abfa12922b5cece14/video/006-shangxia/v2/release/compare.jpg)
-
-*两张图都用 27 毫米焦距。留意右亭上方的树梢，再往左看主楼檐下。*
-
 [观看第二版 10 秒宽幅漫游](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/v2/release/lake.mp4) · [查看第二版建模记录](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia/v2)
 
-两版摄影机走过完全相同的路线。第二版换成 1280 × 544 的宽画幅，镜头推近时，桥还留在画面两侧。两段视频都保存在项目仓库里。
+## 第三遍，终于能看清屋顶的瓦了
+
+再翻那幅古画，我注意到楼前的平台上有几个小点，看着像花盆。顺着右边的曲桥走，穿过小亭，岸边还藏着一间小屋。镜头如果再靠近一点，会看到什么？
+
+![第三版的湖面、曲桥和二层楼](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/61553bcfe9249eb924d7864457bc75d33ad85c04/video/006-shangxia/v3/release/cover.jpg)
+
+*第三版的云端渲染。平台上摆了四盆绿植，花盆的样式和数量是根据画意补的。*
+
+这次，我让 AI 在 Blender 里把瓦一行行铺上去。两行凹瓦的接缝上再压一道筒瓦。太阳从侧面照过来，每道瓦垄都有了深浅。楼左边的垂柳也动了。靠近树干的地方摆动很小，风吹过时，最先看得出动静的是细长的柳梢。
+
+屋顶做好了，桥上却多出几根黑柱子。
+
+![第二轮试拍中，红栏杆的几根立柱发黑](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/ff97162c8207bdeaa0c7ec588af8c74bc393c1d6/video/006-shangxia/v3/tests/02-grove/0240.png)
+
+*从石阶沿红栏杆往两边看，转弯的地方有几根柱子几乎是黑的。*
+
+程序一段一段造桥，每段开头立一根柱子，收尾再立一根。单看每一段都对。可上一段的终点，正好也是下一段的起点。两根一模一样的柱子叠在了一起。让相邻两段共用一根柱子，黑斑就消失了。
+
+为了看清这三次究竟改了什么，我把摄影机放回同一个地方，统一用 27 毫米焦距又拍了一组静帧。
+
+![同一机位的三版上下天光](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/61553bcfe9249eb924d7864457bc75d33ad85c04/video/006-shangxia/v3/release/three.jpg)
+
+*先看右边亭子的檐角，再看楼左边的柳树，最后看湖里的倒影。*
+
+[看第三版 10 秒漫游](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/v3/release/lake.mp4) · [上下同步播放第二、三版](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/v3/release/compare.mp4) · [下载可拖动的静帧对照页](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/main/video/006-shangxia/v3/release/compare.html)
+
+第二、三版正片的摄影机走同一条路线，每一帧的角度和焦距也相同。第三版把画面提高到 1920 × 816，用光线追踪计算树影和水里的反射。仍用 4 核 CPU，把 240 帧各自的渲染时间加起来，约为 **9 小时 49 分钟**。其中有几帧和其他试拍同时在跑，建模、试拍和剪辑的时间另算。
+
+第一版，我给下水的台阶做了九级。第三版，又改成七级。**模型里一级都能数清，史料却还没告诉我究竟有几级。**
+
+[打开第三版 Blender 工程和试拍记录](https://github.com/zhanglunet/gpt-6-3-playground/tree/main/video/006-shangxia/v3)
 
 现在回到范例库，换个玩法。刚才我们一直盯着画面，接下来的两道题，得把声音也打开。
 
@@ -120,13 +138,13 @@ Astra 把击球声与画面里的球员动作、球的位置对应起来，估�
 
 截至 2026 年 12 月 12 日，网站收录了 **406 条范例，其中 391 条有视频播放入口**，另有 41 份文档、评测和制作资料。
 
-想看短片，点“只看视频”，再点封面。想看我做的五部实验，打开“全部来源”，选“本站实验”。想研究别人怎么做，点进详情找项目仓库、作者原帖或制作方法。遇到喜欢的作品，点书签就能收藏。收藏保存在当前浏览器里，换设备前可以导出 CSV。
+想看短片，点“只看视频”，再点封面。想看网站里的五部自制短片，打开“全部来源”，选“本站实验”。上面这组三维试拍另存放在 GitHub 仓库里。想研究别人怎么做，点进详情找项目仓库、作者原帖或制作方法。遇到喜欢的作品，点书签就能收藏。收藏保存在当前浏览器里，换设备前可以导出 CSV。
 
 这 406 条里，有 7 条官方演示、13 条作者项目、5 条本站实验，另外 381 条来自 [Flowith 的开放社区索引](https://github.com/flowith-ai/awesome-gpt-6.3-astra)。社区部分按帖子计数，同一件作品可能出现多次。我没有逐一复现，也无法独立核实每条作品使用的模型版本。部分外部视频需要登录原平台，或者会受网络环境影响。
 
 ## 还有一幅画，我想等一等
 
-我想把镜头固定在后湖对岸，连续放三幅画面。第一幅是 1744 年画里的楼阁和曲桥，第二幅尝试表现改建后的湖岸，第三幅回到 2013 年照片里的石阶。
+我还想把镜头固定在后湖对岸，连续放三幅不同年代的画面。第一幅是 1744 年画里的楼阁和曲桥，第二幅尝试表现改建后的湖岸，第三幅回到 2013 年照片里的石阶。
 
 现在最缺的是中间那一幅。知道桥拆了，还得弄清楼改成了什么样，岸线又变了多少。要是你见过道光年间上下天光的图样，欢迎在留言区告诉我出处。
 

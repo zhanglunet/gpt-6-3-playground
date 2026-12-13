@@ -1,8 +1,12 @@
 # GPT-6.3 Playground
 
+- **最新 Release**　[Astra Atlas v1.0.0](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/v1.0.0)（2026 年 12 月 13 日）
+- **网站地址**　[https://astra-atlas-zhanglunet.pages.dev/](https://astra-atlas-zhanglunet.pages.dev/) · 408 条范例，41 份资料
+- **下载网站包**　[astra-atlas-v1.0.0.zip](https://github.com/zhanglunet/gpt-6-3-playground/raw/ed146b429563943ad24ee712583aac5e77f3e298/astra-atlas-v1.0.0.zip)（55.5 MB） · [SHA-256 校验表](https://github.com/zhanglunet/gpt-6-3-playground/blob/ed146b429563943ad24ee712583aac5e77f3e298/SHA256SUMS)
+
 用 GPT-6.3 做视频、查史料、写代码。这里收录六个视频项目、圆明园的三版 Blender 工程、微信公众号文章和 Astra Atlas 范例库源码。每个视频项目都附有制作记录。
 
-[浏览 408 条范例](https://astra-atlas-zhanglunet.pages.dev/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
+[范例库源码](sites/astra-atlas/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [《上下天光》第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
 
 ## 圆明园 · 上下天光
 

@@ -19,7 +19,7 @@
     const film = video.closest('.film');
     const button = film.querySelector('.film-play');
     const status = film.querySelector('.film-status');
-    const label = film.querySelector('strong').textContent;
+    const label = video.getAttribute('aria-label');
     let attempt = 0;
     let loadingTimer;
 
@@ -32,14 +32,19 @@
       button.setAttribute('aria-label', action + label);
       button.hidden = false;
       video.controls = false;
-      film.classList.remove('started');
+      film.classList.add('ready');
     }
 
     function showControls() {
+      if (button.hidden && video.controls) return;
       const focus = document.activeElement === button;
       button.hidden = true;
       video.controls = true;
-      film.classList.add('started');
+      film.classList.add('expanded');
+      // The compact square comparison expands to full column width on phones.
+      if (video.getBoundingClientRect().bottom > window.innerHeight) {
+        video.scrollIntoView({ block: 'nearest' });
+      }
       if (focus) video.focus({ preventScroll: true });
     }
 

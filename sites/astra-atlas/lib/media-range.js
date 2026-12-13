@@ -11,12 +11,22 @@ export function byteRange(value, length) {
   return { start, end };
 }
 
+// Seeking and switching clips cancel the previous response. The client has
+// already gone away in this case, so only propagate unexpected stream errors.
+function keepStream(context, operation) {
+  context.waitUntil(operation.catch(error => {
+    if (context.request.signal.aborted || error?.name === 'AbortError' ||
+        error?.message === 'Network connection lost.') return;
+    throw error;
+  }));
+}
+
 // Avoid buffering a whole film in a worker per viewer. FixedLengthStream gives
 // the browser a correct Content-Length even for a partial streamed response.
 function sliceStream(context, body, start, end, total) {
   const { readable, writable } = new FixedLengthStream(end - start + 1);
   if (start === 0 && end === total - 1) {
-    context.waitUntil(body.pipeTo(writable));
+    keepStream(context, body.pipeTo(writable));
     return readable;
   }
   let offset = 0;
@@ -30,7 +40,7 @@ function sliceStream(context, body, start, end, total) {
       if (offset > end) controller.terminate();
     }
   });
-  context.waitUntil(body.pipeThrough(slice).pipeTo(writable));
+  keepStream(context, body.pipeThrough(slice).pipeTo(writable));
   return readable;
 }
 
@@ -55,7 +65,7 @@ export async function serveMovie(context) {
   if (range.unsatisfiable) {
     headers.set('Content-Range', 'bytes */' + total);
     headers.delete('Content-Length');
-    context.waitUntil(response.body.cancel());
+    keepStream(context, response.body.cancel());
     return new Response(null, { status: 416, headers });
   }
 

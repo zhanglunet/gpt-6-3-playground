@@ -2,11 +2,11 @@
 
 用 GPT-6.3 做视频、查史料、写代码。这里收录六个视频项目、圆明园的三版 Blender 工程、微信公众号文章和 Astra Atlas 范例库源码。每个视频项目都附有制作记录。
 
-[浏览 407 条范例](https://astra-atlas-zhanglunet.pages.dev/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
+[浏览 408 条范例](https://astra-atlas-zhanglunet.pages.dev/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
 
 ## 圆明园 · 上下天光
 
-**[首页在线播放](https://astra-atlas-zhanglunet.pages.dev/#shangxia)** · [第三版高清原片](video/006-shangxia/v3/release/lake.mp4?raw=true) · [手机播放版](video/006-shangxia/v3/release/mobile/lake.mp4?raw=true) · [第二、三版同步对照](video/006-shangxia/v3/release/compare.mp4?raw=true) · [手机版对照](video/006-shangxia/v3/release/mobile/compare.mp4?raw=true)
+**[首页播放正片和同步对照](https://astra-atlas-zhanglunet.pages.dev/#shangxia)** · [第三版高清原片](video/006-shangxia/v3/release/lake.mp4?raw=true) · [手机播放版](video/006-shangxia/v3/release/mobile/lake.mp4?raw=true) · [第二、三版同步对照](video/006-shangxia/v3/release/compare.mp4?raw=true) · [手机版对照](video/006-shangxia/v3/release/mobile/compare.mp4?raw=true)
 
 [![从湖面看上下天光，点击打开第三版 10 秒长镜头](video/006-shangxia/v3/release/cover.jpg)](video/006-shangxia/v3/release/lake.mp4?raw=true)
 
@@ -20,7 +20,7 @@
 | 查看制作过程 | [画册与素材来源](video/006-shangxia/v3/assets/) · [七轮试拍](video/006-shangxia/v3/tests/) · [建模、渲染与声音](video/006-shangxia/v3/PROCESS.md) · [摄影机路线](video/006-shangxia/v3/release/plan.jpg) · [3840 像素宽幅图](video/006-shangxia/v3/release/plate.png) |
 | 打开 Blender | [第一版工程](video/006-shangxia/) · [第二版工程](video/006-shangxia/v2/) · [第三版复现步骤](video/006-shangxia/v3/) · [第三版工程包 ZIP](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/blender-projects.zip) · [三版共 720 张 PNG](ARCHIVE.md) |
 
-10 秒正片与同步对照均已完成。另一个 22 秒加长剪辑需要额外渲染 288 帧，目前保留了 [18 帧补拍记录](video/006-shangxia/v3/tests/extension-progress.csv)，尚未合成加长版。
+首页提供两条各 10 秒的影片。正片以宽画幅呈现第三版，对照片将第二版放在上方、第三版放在下方，可同步比较光影和倒影。22 秒加长剪辑已停止补拍，保留[早期工程和试拍记录](video/006-shangxia/v3/PROCESS.md#十二补拍断点)。
 
 ## 微信公众号文章
 
@@ -49,11 +49,11 @@
 
 [访问公开站点](https://astra-atlas-zhanglunet.pages.dev/) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
 
-按 10 个领域浏览 407 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [392 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中六部本站作品提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。外部资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
+按 10 个领域浏览 408 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [393 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中七条本站视频提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。外部资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
 
-[下载 407 条范例 CSV](sites/astra-atlas/exports/astra-examples.csv?raw=true) · [下载 41 份资料索引 CSV](sites/astra-atlas/exports/astra-references.csv?raw=true)
+[下载 408 条范例 CSV](sites/astra-atlas/exports/astra-examples.csv?raw=true) · [下载 41 份资料索引 CSV](sites/astra-atlas/exports/astra-references.csv?raw=true)
 
-范例库保留外部作品的原帖和播放入口。外部视频由原平台提供，访问受平台权限和链接有效期影响。
+公众号文章记录的是 406 条范例的首发快照，网站后来新增《上下天光》正片和同步对照。范例库保留外部作品的原帖和播放入口。外部视频由原平台提供，访问受平台权限和链接有效期影响。
 
 ### 网站自动部署
 

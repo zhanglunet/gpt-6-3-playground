@@ -1,6 +1,6 @@
 # 上下天光 · 第三版
 
-[10 秒长镜头](release/lake.mp4?raw=true) · [同步播放第二版与第三版](release/compare.mp4?raw=true) · [六帧预览](release/preview.jpg) · [公众号文章](../../../articles/wechat/astra-atlas.md)
+[首页播放两部影片](https://astra-atlas-zhanglunet.pages.dev/#shangxia) · [10 秒长镜头](release/lake.mp4?raw=true) · [同步播放第二版与第三版](release/compare.mp4?raw=true) · [六帧预览](release/preview.jpg) · [公众号文章](../../../articles/wechat/astra-atlas.md)
 
 手机观看　[10 秒原镜头](release/mobile/lake.mp4?raw=true) · [同步对照](release/mobile/compare.mp4?raw=true)
 
@@ -30,7 +30,7 @@ python render.py 1 --size 960 408 --samples 6 --out work/preview
 
 ## 补拍工程
 
-本次交付的正片与同步对照各为 10 秒。另一个 22 秒剪辑保留为试验，新增的 288 帧中已完成 18 帧。下方是补拍静帧、镜头设计和独立音轨。[断点清单](tests/extension-progress.csv)与[续算说明](PROCESS.md)已归档。
+正片与同步对照各为 10 秒，首页嵌入两部影片原有的手机版 MP4。22 秒加长剪辑已停止补拍，尚未合成。下方是补拍静帧、镜头设计和独立音轨。[断点清单](tests/extension-progress.csv)与[续算说明](PROCESS.md)已归档。
 
 [摄影机路线图](release/plan.jpg) · [水亭](release/pavilion.jpg) · [长亭](release/gallery.jpg) · [石阶](release/landing.jpg)
 

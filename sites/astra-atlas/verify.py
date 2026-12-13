@@ -54,7 +54,7 @@ home.feed((root / "index.html").read_text(encoding="utf-8"))
 home.close()
 assert {"app.js", "style.css", "screening.js", "screening.css"} <= home.includes
 assert len(home.players) == len(home.buttons) > 0
-durations = {"media/shangxia-lake.mp4": 10}
+durations = {"media/shangxia-lake.mp4": 10, "media/shangxia-compare.mp4": 10}
 assert [v["src"] for v in home.players] == list(durations)
 sizes = json.loads((root.parent / "lib/movie-sizes.json").read_text())
 assert sizes == {"/" + name: (root / name).stat().st_size for name in durations}
@@ -82,6 +82,8 @@ for path in root.rglob("*"):
 if len(sys.argv) == 2:
     origin = sys.argv[1].rstrip("/")
 
+    identity = {"User-Agent": "AstraAtlasVerifier/1.0 (https://github.com/zhanglunet/gpt-6-3-playground)"}
+
     def verify(relative):
         # Pages canonicalizes /index.html to / and /path/page.html to /path/page.
         public_path = relative
@@ -90,9 +92,7 @@ if len(sys.argv) == 2:
         elif relative.endswith(".html"):
             public_path = relative.removesuffix(".html")
         url = origin + "/" + quote(public_path)
-        request = Request(url, headers={
-            "User-Agent": "AstraAtlasVerifier/1.0 (https://github.com/zhanglunet/gpt-6-3-playground)"
-        })
+        request = Request(url, headers=identity)
         with urlopen(request, timeout=20) as response:
             assert response.status == 200 and response.url == url, url
             expected = hashlib.sha256((root / relative).read_bytes()).digest()
@@ -108,14 +108,14 @@ if len(sys.argv) == 2:
         raw = (root / name).read_bytes()
         size = len(raw)
         for start, end in [(0, 1), (size // 2, size // 2 + 511), (size - 32, size - 1)]:
-            request = Request(url, headers={"Range": f"bytes={start}-{end}"})
+            request = Request(url, headers={**identity, "Range": f"bytes={start}-{end}"})
             with urlopen(request, timeout=30) as response:
                 assert response.status == 206, (url, response.status)
                 assert response.headers["Content-Range"] == f"bytes {start}-{end}/{size}", url
                 assert int(response.headers["Content-Length"]) == end - start + 1, url
                 assert response.read() == raw[start:end + 1], url
         try:
-            with urlopen(Request(url, headers={"Range": f"bytes={size}-"}), timeout=30):
+            with urlopen(Request(url, headers={**identity, "Range": f"bytes={size}-"}), timeout=30):
                 raise AssertionError(f"Range beyond EOF was accepted for {url}")
         except HTTPError as error:
             assert error.code == 416 and error.headers["Content-Range"] == f"bytes */{size}", url

@@ -105,7 +105,7 @@
 
 ## 十二　补拍断点
 
-第三版正片和同步对照已交付。额外设计的 22 秒剪辑在云端连接中断后保留断点，尚未输出完整视频。主镜头 240 帧全部可用。补拍第 1 至 16 帧、第 97、288 帧已保存并核验，共 18 帧，剩余 270 帧。[断点表](tests/extension-progress.csv)保留每帧哈希与耗时。该表与主片的正式渲染表分开。
+第三版正片和同步对照已交付。额外设计的 22 秒剪辑在云端连接中断后保留断点，尚未输出完整视频。主镜头 240 帧全部可用。最初存档时，补拍第 1 至 16 帧、第 97、288 帧已保存并核验，共 18 帧，剩余 270 帧。[断点表](tests/extension-progress.csv)保留每帧哈希与耗时。该表与主片的正式渲染表分开。
 
 从[素材下载页](../../../ARCHIVE.md)取回[第三版原图](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/lake-frames.zip)和[补拍断点](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/close-progress.zip)。将前一个包的 `frames/` 放入 `v3/work/`，再将后一个包的 `work/close/` 放入 `v3/work/close/`。使用本次工程并保持采样设置，在 `v3/` 下运行以下命令即可续算。
 
@@ -117,3 +117,14 @@ python tools/mobile.py director
 ```
 
 从空目录重建时，先按主工程说明生成主片，保留 work/frames，再运行 [补拍重建脚本](reproduce-extended.sh)。[序列脚本](tools/sequence.py)要求 528 张原图齐全。[加长剪辑脚本](encode-extended.sh)在 10、14、18 秒处切换机位。补拍脚本已做语法检查，完整剪接和音画核验还需全部画面就绪。
+
+## 十三　首页播放
+
+2026 年 12 月 13 日，核对上述 18 张画面后短暂续算，云端另存了第 17 至 30 帧。随后停止补拍，未制作加长版。首屏只使用先前已经完成的两部 10 秒影片。下表列出[正式首页](https://astra-atlas-zhanglunet.pages.dev/#shangxia)与各自手机版完全一致的文件，保留原始帧率和 AAC 立体声。
+
+| 影片 | 网页播放版 | 画面与核验 |
+| --- | --- | --- |
+| [第三版正片](../../../sites/astra-atlas/public/media/shangxia-lake.mp4?raw=true) | 1280 × 544，240 帧 | 后湖长镜头。[文件校验](release/mobile/lake.json) |
+| [第二、三版同步对照](../../../sites/astra-atlas/public/media/shangxia-compare.mp4?raw=true) | 960 × 960，240 帧 | 第二版在上，第三版在下。[文件校验](release/mobile/compare.json) |
+
+桌面上两幅画面按原比例等高排列，手机上点击方形封面即可展开对照。播放测试包括暂停后前后跳转、两部影片互相切换和重播，详见[站点说明](../../../sites/astra-atlas/README.md#影片分段读取)。

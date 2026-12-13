@@ -8,11 +8,13 @@
 
 [![从水面望向上下天光](release/cover.jpg)](release/lake.mp4?raw=true)
 
-[3840 × 1632 原图](release/plate.png) · [动画关键帧](release/keyframes.jpg) · [三版同机位长图](release/three.jpg) · [局部细节](release/details.jpg) · [下载交互对照页](release/compare.html?raw=true)
+[3840 × 1632 原图](release/plate.png) · [动画关键帧](release/keyframes.jpg) · [第 120 帧](release/key-mid.jpg) · [第 180 帧](release/key-180.jpg) · [三版同机位长图](release/three.jpg) · [局部细节](release/details.jpg) · [下载交互对照页](release/compare.html?raw=true)
 
 对照页可在浏览器离线打开。选两版，移动分界线，点“屋瓦”“柳岸”“桥亭”和“倒影”查看细节。三张图均以 27 毫米焦距和 16∶9 画幅拍摄，正片采用宽画幅和变焦。
 
 [原创配乐与环境声](release/score.flac?raw=true) · [单独听水声、风声和鸟鸣](release/ambience.flac?raw=true)
+
+[主工程与补拍工程 ZIP](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/blender-projects.zip) · [240 帧原始 PNG](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/lake-frames.zip) · [公众号完整包](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/astra-wechat.zip) · [素材下载与校验](../../../ARCHIVE.md)
 
 ## 主工程与快速试拍
 
@@ -93,4 +95,4 @@ python check.py
 
 [手机播放文件](release/mobile/)由 [mobile.py](tools/mobile.py) 从核验过的高清成片生成，保持原始帧率和同一条 AAC 音轨。每段旁边的 JSON 记录尺寸、音画长度、时间戳、画面比对与文件校验。执行 `python tools/mobile.py lake compare` 即可重新生成两条 10 秒手机视频。
 
-[PNG 备份脚本](tools/archive_frames.py)可在已渲染的目录中使用。例如执行 `python tools/archive_frames.py /tmp/lake-frames.zip`，按已归档的 render.csv 逐帧核对并原样打包。大体积 PNG 备份不放入 Git 历史。
+[PNG 备份脚本](tools/archive_frames.py)可在已渲染的目录中使用。例如执行 `python tools/archive_frames.py /tmp/lake-frames.zip`，按已归档的 render.csv 逐帧核对并原样打包。三版 PNG 备份由同一仓库的 [Git LFS 素材分支](https://github.com/zhanglunet/gpt-6-3-playground/tree/shangxia-v3-files)保存，可以按版本单独下载。

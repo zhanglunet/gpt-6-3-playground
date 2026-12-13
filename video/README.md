@@ -16,6 +16,8 @@
 
 ## 素材与制作
 
+[三版原图与工程包](../ARCHIVE.md) · [公众号原稿和配图](../articles/wechat/) · [返回首页](../README.md)
+
 - **006 上下天光 · 第三版**　[主工程和补拍工程](006-shangxia/v3/) · [建模、声音与实测](006-shangxia/v3/PROCESS.md) · [七轮试拍](006-shangxia/v3/tests/) · [四段机位](006-shangxia/v3/release/plan.jpg) · [三版静帧](006-shangxia/v3/release/three.jpg) · [交互对照页](006-shangxia/v3/release/compare.html?raw=true)
 - **006 上下天光 · 前两版**　[第二版工程与图解](006-shangxia/v2/) · [两版对照](006-shangxia/v2/release/compare.jpg) · [Blender 工程与复现步骤](006-shangxia/) · [三轮试拍](006-shangxia/PROCESS.md) · [4K 静帧](006-shangxia/release/plate.png) · [镜头路线](006-shangxia/release/plan.jpg)
 - **005 圆明园**　[四十景图录](005-yuanmingyuan/ATLAS.md)按原册编号提供数字图、方位及来源。对照[史料时间线](005-yuanmingyuan/HISTORY.md)和[分镜](005-yuanmingyuan/README.md)，用[构建脚本](005-yuanmingyuan/edit/build.sh)重新生成地图、配乐和短片。[版本对照](005-yuanmingyuan/README.md#版本与下载)收录 91 秒初剪、97 秒定稿和[独立音轨](005-yuanmingyuan/release/track.wav?raw=true)。

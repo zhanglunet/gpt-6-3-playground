@@ -1,20 +1,36 @@
-# GPT 6.3 Playground
+# GPT-6.3 Playground
 
-这里记录 GPT 6.3 的视频制作、图像生成、编程和信息提取实验。每个项目保留任务描述、制作过程和验证结果，方便回看作品或重新测试。
+用 GPT-6.3 做视频、查史料、写代码。这里收录六个视频项目、圆明园的三版 Blender 工程、微信公众号文章和 Astra Atlas 范例库源码。每个视频项目都附有制作记录。
 
-## Astra Atlas · GPT-6.3 范例库
+[浏览 406 条范例](https://astra-atlas-zhanglunet.pages.dev/) · [全部视频](#视频作品) · [读公众号文章](articles/wechat/astra-atlas.md) · [素材下载与校验](ARCHIVE.md) · [第三版发布页](https://github.com/zhanglunet/gpt-6-3-playground/releases/tag/shangxia-v3)
 
-[访问公开站点](https://astra-atlas-zhanglunet.pages.dev/) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
+## 圆明园 · 上下天光
 
-按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [391 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中五部本站作品提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
+**[观看第三版](video/006-shangxia/v3/release/lake.mp4?raw=true)** · [手机播放版](video/006-shangxia/v3/release/mobile/lake.mp4?raw=true) · [第二、三版同步对照](video/006-shangxia/v3/release/compare.mp4?raw=true) · [手机版对照](video/006-shangxia/v3/release/mobile/compare.mp4?raw=true)
 
-**公众号文章**　[用 AI 复原圆明园，曲桥该不该留？从一部短片看 406 条 GPT-6.3 范例](articles/wechat/astra-atlas.md) · [Markdown 原稿](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/main/articles/wechat/astra-atlas.md)
+[![从湖面看上下天光，点击打开第三版 10 秒长镜头](video/006-shangxia/v3/release/cover.jpg)](video/006-shangxia/v3/release/lake.mp4?raw=true)
 
-### 网站自动部署
+摄影机贴着后湖水面向北岸靠近。第三版沿用第二版的机位，可以逐帧比较曲面屋瓦、柳枝摆动和水面倒影。正片 10 秒，1920 × 816，每秒 24 帧，共 240 帧。
 
-[查看部署记录](https://github.com/zhanglunet/gpt-6-3-playground/actions/workflows/astra-pages.yml) · [首次授权与故障排查](sites/astra-atlas/README.md#自动部署) · [工作流配置](.github/workflows/astra-pages.yml)
+场景取自乾隆九年（1744 年）《圆明园四十景图咏》第八景。楼阁、曲桥和水亭依画搭建，画中看不清的尺寸、材料和远岸景物按画意推想。
 
-在 [public/](sites/astra-atlas/public/) 修改网页、图片或数据后推送到 `main`。GitHub Actions 会检查源码，用仓库中配置的 Cloudflare 凭据发布到 Pages，再逐个比对线上文件。首次启用需设置两项 Actions Secrets。只改 README 或视频目录不会触发发布。
+| 想看什么 | 从这里开始 |
+| --- | --- |
+| 比较三版 | [第一版](video/006-shangxia/release/lake.mp4?raw=true) · [第二版](video/006-shangxia/v2/release/lake.mp4?raw=true) · [前两版对照](video/006-shangxia/v2/release/compare.jpg) · [三版同机位长图](video/006-shangxia/v3/release/three.jpg) · [离线交互对照页](video/006-shangxia/v3/release/compare.html?raw=true) |
+| 查看制作过程 | [画册与素材来源](video/006-shangxia/v3/assets/) · [七轮试拍](video/006-shangxia/v3/tests/) · [建模、渲染与声音](video/006-shangxia/v3/PROCESS.md) · [摄影机路线](video/006-shangxia/v3/release/plan.jpg) · [3840 像素宽幅图](video/006-shangxia/v3/release/plate.png) |
+| 打开 Blender | [第一版工程](video/006-shangxia/) · [第二版工程](video/006-shangxia/v2/) · [第三版复现步骤](video/006-shangxia/v3/) · [第三版工程包 ZIP](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/blender-projects.zip) · [三版共 720 张 PNG](ARCHIVE.md) |
+
+10 秒正片与同步对照均已完成。另一个 22 秒加长剪辑需要额外渲染 288 帧，目前保留了 [18 帧补拍记录](video/006-shangxia/v3/tests/extension-progress.csv)，尚未合成加长版。
+
+## 微信公众号文章
+
+**[用 AI 复原圆明园，曲桥该不该留？从一部短片看 406 条 GPT-6.3 范例](articles/wechat/astra-atlas.md)**
+
+从《后湖的石阶》里曲桥的去留，谈到如何对照清宫画册、遗址照片和三版 Blender 漫游。文末介绍 Astra Atlas 范例库的用法。
+
+[Markdown 原稿](https://raw.githubusercontent.com/zhanglunet/gpt-6-3-playground/main/articles/wechat/astra-atlas.md) · [图文包，16.7 MB](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/astra-wechat-images.zip) · [含视频的完整包，173 MB](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/astra-wechat.zip) · [排版与使用说明](articles/wechat/)
+
+两个压缩包均含本地 Markdown 稿、8 张配图、离线对照页和排版说明。完整包另含三版漫游和一条同步对照视频，合计 4 个 MP4。
 
 ## 视频作品
 
@@ -29,17 +45,21 @@
 
 [查看全部预览、分辨率、帧率和剪辑脚本](video/README.md)。如果浏览器无法直接播放，请下载 MP4 后观看。
 
-## 圆明园 · 上下天光
+## Astra Atlas · GPT-6.3 范例库
 
-[第三版 10 秒长镜头](video/006-shangxia/v3/release/lake.mp4?raw=true) · [二、三版同步播放](video/006-shangxia/v3/release/compare.mp4?raw=true) · [三版同机位长图](video/006-shangxia/v3/release/three.jpg) · [下载离线对照页](video/006-shangxia/v3/release/compare.html?raw=true)
+[访问公开站点](https://astra-atlas-zhanglunet.pages.dev/) · [网站源码与部署说明](sites/astra-atlas/) · [数据文件](sites/astra-atlas/public/data.json)
 
-从乾隆九年《圆明园四十景图咏》第八景取形，在云端用 Blender 搭建后湖北岸的一段楼阁、曲桥和水亭。第三版把屋瓦铺到曲面上，加入垂柳摆动、木石纹理和水面反射。画中看不清的尺寸、材料和远岸按画意推想。点击下图观看 10 秒影片。
+按 10 个领域浏览 406 条范例，另有 41 份文档、评测和制作资料。点击「只看视频」可筛选 [391 条带播放入口的范例](sites/astra-atlas/README.md#直接播放)，其中五部本站作品提供网页播放版和高清原片。支持搜索、按来源筛选、浏览器本地收藏及 CSV 导出。资料截至 2026 年 12 月 12 日，社区作品按原帖收录。
 
-[![第三版 · 从湖面看上下天光](video/006-shangxia/v3/release/cover.jpg)](video/006-shangxia/v3/release/lake.mp4?raw=true)
+[下载 406 条范例 CSV](sites/astra-atlas/exports/astra-examples.csv?raw=true) · [下载 41 份资料索引 CSV](sites/astra-atlas/exports/astra-references.csv?raw=true)
 
-[Blender 工程与复现步骤](video/006-shangxia/v3/) · [制作记录](video/006-shangxia/v3/PROCESS.md) · [七轮试拍](video/006-shangxia/v3/tests/) · [3840 像素宽幅图](video/006-shangxia/v3/release/plate.png) · [素材出处](video/006-shangxia/v3/assets/)
+范例库保留外部作品的原帖和播放入口。外部视频由原平台提供，访问受平台权限和链接有效期影响。
 
-[第二版宽幅漫游](video/006-shangxia/v2/release/lake.mp4?raw=true) · [第二版工程](video/006-shangxia/v2/) · [第一版样片](video/006-shangxia/release/lake.mp4?raw=true) · [第一版工程](video/006-shangxia/) · [前两版对照](video/006-shangxia/v2/release/compare.jpg)
+### 网站自动部署
+
+[查看部署记录](https://github.com/zhanglunet/gpt-6-3-playground/actions/workflows/astra-pages.yml) · [首次授权与故障排查](sites/astra-atlas/README.md#自动部署) · [工作流配置](.github/workflows/astra-pages.yml)
+
+在 [public/](sites/astra-atlas/public/) 修改网页、图片或数据后推送到 `main`。GitHub Actions 会检查源码，用仓库中配置的 Cloudflare 凭据发布到 Pages，再逐个比对线上文件。首次启用需设置两项 Actions Secrets。只改 README 或视频目录不会触发发布。
 
 ## 圆明园 · 后湖的石阶
 
@@ -77,6 +97,9 @@
 
 > **关于年代和地点**　1985 年是住户回忆中的年份。央视专题里的黑白照片没有明确拍摄日期，《长沙岁月》中的街坊镜头也没有定位到 18 号。片中的上色和补绘包含推想，考证时请对照原帧。
 
+<details>
+<summary>展开八轮复原过程、目录和本地复剪说明</summary>
+
 ### 从口述到成片
 
 | 阶段 | 做了什么 | 留下的依据 |
@@ -106,6 +129,8 @@
 
 央视节目片段和照片的权利归各自权利人。公开归档不代表取得第三方素材的再发布许可。
 
+</details>
+
 ## 其他实验与仓库目录
 
 | 目录 | 任务 | 可查看的内容 |
@@ -118,4 +143,4 @@
 
 在对应分类下新建目录，将 [TEMPLATE.md](TEMPLATE.md) 复制为该目录的 `README.md`。记录完整提示词、输入素材、工具版本和输出，再附上时间码、截图或测试日志。比较两次尝试时，尽量只改一个条件。
 
-仓库公开可见。提交前请移除个人信息和密钥。大型视频可放在 GitHub Releases，并在实验记录中附上链接。
+仓库公开可见。提交前请移除个人信息和密钥。大文件归档可参考[素材下载与校验](ARCHIVE.md)。

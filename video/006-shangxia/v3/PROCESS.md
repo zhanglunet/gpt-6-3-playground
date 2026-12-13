@@ -107,7 +107,7 @@
 
 第三版正片和同步对照已交付。额外设计的 22 秒剪辑在云端连接中断后保留断点，尚未输出完整视频。主镜头 240 帧全部可用。补拍第 1 至 16 帧、第 97、288 帧已保存并核验，共 18 帧，剩余 270 帧。[断点表](tests/extension-progress.csv)保留每帧哈希与耗时。该表与主片的正式渲染表分开。
 
-本地的 lake-frames.zip 解压后将 frames 文件夹放到 work 下。将 close-progress.zip 中的 work/close 合并到同一目录。使用本次工程且采样设置不变时，可在 v3 下续算。
+从[素材下载页](../../../ARCHIVE.md)取回[第三版原图](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/lake-frames.zip)和[补拍断点](https://github.com/zhanglunet/gpt-6-3-playground/raw/refs/heads/shangxia-v3-files/close-progress.zip)。将前一个包的 `frames/` 放入 `v3/work/`，再将后一个包的 `work/close/` 放入 `v3/work/close/`。使用本次工程并保持采样设置，在 `v3/` 下运行以下命令即可续算。
 
 ```bash
 python render.py 1-288 --project close.blend --out work/close --resume

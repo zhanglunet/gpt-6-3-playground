@@ -28,6 +28,8 @@ python render.py 1 --size 960 408 --samples 6 --out work/preview
 
 ## 补拍工程
 
+本次交付的正片与同步对照各为 10 秒。另一个 22 秒剪辑保留为试验，新增的 288 帧中已完成 18 帧。下方是补拍静帧、镜头设计和独立音轨。[断点清单](tests/extension-progress.csv)与[续算说明](PROCESS.md)已归档。
+
 [摄影机路线图](release/plan.jpg) · [水亭](release/pavilion.jpg) · [长亭](release/gallery.jpg) · [石阶](release/landing.jpg)
 
 [下载 close.blend](close.blend?raw=true) · [补拍机位](release/close-camera.csv) · [机位与链接核验](release/close-scene.json) · [选景和调整](tests/#加长版试拍) · [22 秒完整音轨](release/director-score.flac?raw=true)
